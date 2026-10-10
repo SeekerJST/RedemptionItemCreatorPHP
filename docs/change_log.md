@@ -3,6 +3,17 @@
 Newest changes are at the top. See `docs/project_guide.md` for the project's purpose,
 current state, and the reasoning behind recurring patterns.
 
+## 2026-10-09 (3): Site menus and the Errata page
+
+- **Nav bar menus:** Tools (Gear Creator; Character Creator and System Generator shown as coming soon) and
+  Resources (Errata). The breadcrumb names the page. Pages have their own address (`#/gear`, `#/errata`),
+  so back/forward and bookmarks work; the Gear Creator keeps its open item while another page shows.
+- **Resources › Errata:** Panel.01 lists the Core Rulebook (by section: Combat, Item Creation, Gear,
+  Psionics), the Deployment Companion and Decisive Action, with counts; Panel.02 shows the chosen book's
+  errata in page order, each with its type, date added, and a was → now table of its changes.
+- **API:** `itemcreator/resources/errata` (`ResourceController`, `ErrataRepository`). `db/seed/import_errata.php`
+  loads `docs/errata.sql` into the database (235 entries, 435 changes); run it after each errata change.
+
 ## 2026-10-09 (2): Sign in with Google
 
 - **[Sign in with Google]** on the sign-in and create-account panels (shown when config.php has a Google

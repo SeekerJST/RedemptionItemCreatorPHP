@@ -58,6 +58,8 @@ core of the new SilentSpirits website. Keep conventions compatible with it.
 | `client/src/App.jsx` | Layout only: loads lookups, holds the item state (`useReducer`), derives the summary, renders the three panels. |
 | `client/src/domain/` | Pure logic, no React. `constants.js` (UI constants and attribute IDs), `costs.js` (row BP), `summary.js` (everything Panel 3 shows), `item.js` (item reducer and the API payload), `ruleRows.js` (item rows → rules rows), `inventory.js` (the Inventory tree by category). |
 | `client/src/domain/rules/sources.js` | Optional content: `SOURCES` (Decisive Action), `sourceEnabled()`. Rules, implementations, and catalog items from a supplement carry `source`; the app hides them unless the user switches that source on. |
+| `client/src/hooks/useHashRoute.js` | The app's pages (`PAGES`: `#/gear`, `#/errata`) from the address's #fragment. The Gear Creator stays mounted while another page shows, so unsaved work survives. |
+| `client/src/components/errata/ErrataPage.jsx` | Resources › Errata: Panel.01 lists the books (the core book by section), Panel.02 their errata with was → now tables. Data from `itemcreator/resources/errata` (`ResourceController`, `ErrataRepository`), loaded into the DB by `db/seed/import_errata.php` from `docs/errata.sql`. |
 | `client/src/hooks/useOptionalSources.js` | The optional-content switches (off by default), remembered in the browser. The switch is at the top of the Inventory panel. |
 | `client/src/domain/rules/` | **The item creation rules** (docs/item_creation_rules.md) as code: one entry per attribute (cost, grades, rank meaning, power, allowed sub-rows), cost curves, sizes, Cost Rating, power budget. `*.test.js` beside them; the Frigate fixture is `frigate.test.js`. |
 | `client/src/styles/theme.css` | **The Redemption theme**, meant to be shared with SystemGeneratorLive and the site: colors, fonts, and `rd-` classes (`.rd-panel` gold cut-corner frame, `.rd-title`, `.rd-heading`, `.rd-button`, `.rd-field`). Matches the corebook cover via the Roll20 sheet. |
@@ -206,6 +208,10 @@ parameter still works.
 - The full API is ported and verified against the running C# API: lookups are
   byte-identical, CSV output matches apart from fixes, and items saved by the C# version load correctly.
 - The smoke test passes all 79 checks.
+- **Site navigation and Errata** (2026-10-09): the nav bar has Tools (Gear Creator; Character Creator and
+  System Generator to come) and Resources (Errata) menus. The site is meant to host three tools: this
+  Gear Creator, a character creator (to start from `F:\Projects\Redemption Roll20 Character`), and the
+  existing system generator (`F:\Projects\SystemGeneratorLive`).
 - **Decisive Action** (2026-10-09, migration 008): its 61 items are in the catalog, and the app
   prices all 182 catalog items exactly. New rules in the engine: Area by size steps, 1x attacks,
   Gravitic and Pyre attacks, Grav Blades, Psi-Resonant Materials, Lamellar Matrix, box launchers,

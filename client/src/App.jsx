@@ -3,6 +3,7 @@ import Starfield from 'react-starfield';
 import { signOut } from './api/authApi.js';
 import { deleteItem, downloadItemCsv, downloadItemPdf, fetchItem, saveFile, saveItem } from './api/itemCreatorApi.js';
 import AccountPanel from './components/AccountPanel.jsx';
+import ErrataPage from './components/errata/ErrataPage.jsx';
 import Inventory from './components/Inventory.jsx';
 import NavBar from './components/NavBar.jsx';
 import ItemEditor from './components/ItemEditor.jsx';
@@ -14,6 +15,7 @@ import { buildStatBlock } from './domain/statBlock.js';
 import { createInitialItem, itemReducer, toApiItem } from './domain/item.js';
 import { summarizeItem } from './domain/summary.js';
 import { useAuth } from './hooks/useAuth.js';
+import { useHashRoute } from './hooks/useHashRoute.js';
 import { useInventory } from './hooks/useInventory.js';
 import { useOptionalSources } from './hooks/useOptionalSources.js';
 import { useLookups } from './hooks/useLookups.js';
@@ -22,6 +24,7 @@ import './App.css';
 export default function App() {
     const { lookups, error } = useLookups();
     const { user, setUser, providers, notice, resetToken, clearLink } = useAuth();
+    const page = useHashRoute();
     /** The account panel's form ('signIn', 'register', 'forgot', 'reset', 'profile'), or null when closed. */
     const [account, setAccount] = useState(resetToken ? 'reset' : null);
 
@@ -43,6 +46,7 @@ export default function App() {
             <Starfield starCount={1000} starColor={[255, 255, 255]} speedFactor={0.01} backgroundColor="black" />
             <header className="panel_header">
                 <NavBar
+                    page={page}
                     user={user}
                     onLogin={() => setAccount('signIn')}
                     onProfile={() => setAccount('profile')}
@@ -68,14 +72,22 @@ export default function App() {
             </header>
 
             <div className="panel_body">
-                {lookups ? (
-                    <GearCreator lookups={lookups} user={user} />
-                ) : (
-                    <Panel title="Panel.02" size="large">
-                        <p role={error ? 'alert' : 'status'}>
-                            {error ? `Couldn't load item data: ${error}` : 'Loading item data...'}
-                        </p>
-                    </Panel>
+                {/* The Gear Creator stays mounted (just hidden) on other pages, so an unsaved item survives a visit to the errata. */}
+                <div className="page" hidden={page !== 'gear'}>
+                    {lookups ? (
+                        <GearCreator lookups={lookups} user={user} />
+                    ) : (
+                        <Panel title="Panel.02" size="large">
+                            <p role={error ? 'alert' : 'status'}>
+                                {error ? `Couldn't load item data: ${error}` : 'Loading item data...'}
+                            </p>
+                        </Panel>
+                    )}
+                </div>
+                {page === 'errata' && (
+                    <div className="page">
+                        <ErrataPage />
+                    </div>
                 )}
             </div>
         </div>

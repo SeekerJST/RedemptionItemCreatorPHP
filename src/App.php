@@ -11,6 +11,8 @@ use SilentSpirits\ItemCreator\Auth\Session;
 use SilentSpirits\ItemCreator\Auth\UserRepository;
 use SilentSpirits\ItemCreator\Controller\AuthController;
 use SilentSpirits\ItemCreator\Controller\ItemCreatorController;
+use SilentSpirits\ItemCreator\Controller\ResourceController;
+use SilentSpirits\ItemCreator\Repository\ErrataRepository;
 use SilentSpirits\ItemCreator\Export\ItemPdfExporter;
 use SilentSpirits\ItemCreator\Http\HttpException;
 use SilentSpirits\ItemCreator\Http\Request;
@@ -71,13 +73,20 @@ final class App
         $action = strtolower($segments[$start + 1]);
         $rest = array_slice($segments, $start + 2);
 
-        // Accounts live under .../itemcreator/auth/{action}; everything else is the item API.
+        // Accounts live under .../itemcreator/auth/{action}, the site's reference material under
+        // .../itemcreator/resources/{action}; everything else is the item API.
         if ($action === 'auth') {
             $sub = strtolower($rest[0] ?? '');
             $route = AuthController::ROUTES[$sub] ?? null;
             $rest = array_slice($rest, 1);
             $target = fn (): object => $this->auth();
             $label = "auth/$sub";
+        } elseif ($action === 'resources') {
+            $sub = strtolower($rest[0] ?? '');
+            $route = ResourceController::ROUTES[$sub] ?? null;
+            $rest = array_slice($rest, 1);
+            $target = fn (): object => new ResourceController(fn (): ErrataRepository => new ErrataRepository($this->db()));
+            $label = "resources/$sub";
         } else {
             $route = ItemCreatorController::ROUTES[$action] ?? null;
             $target = fn (): object => $this->controller();
