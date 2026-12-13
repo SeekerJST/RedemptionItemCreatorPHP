@@ -244,7 +244,10 @@ parameter still works.
   Redemption-class Frigate (built as the catalog has it: 1,416 BP, CR 10). Panel 3 lists rule problems and highlights the rows involved.
 
 **Not done yet:**
-- Sign in with Google is built (2026-10-09, migration 009) but not yet confirmed end to end: the Google client's localhost redirect URI was just added. No Microsoft (or Apple) sign-in yet.
+- Sign in with Google works end to end on the dev site (confirmed 2026-12-13, with the dev OAuth client).
+  Dreamhost's ModSecurity logs a warning on the callback (Google's `scope=...userinfo.profile` matches its
+  ".profile" file-access rule) but doesn't block it; if sign-in ever fails at the callback, check that first.
+  No Microsoft (or Apple) sign-in yet.
 - Nothing in the UI sets `IsPublic` or a user's `Role`: new items are private, and admins are
   made by setting `users.Role = 'admin'` in the DB. The admin panel is still to come.
 - Real email works through Dreamhost's SMTP (2026-10-03: a confirmation email reached Gmail and its link
