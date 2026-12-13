@@ -29,3 +29,7 @@ Thumbs.db
 # Python bytecode (catalog_tools)
 __pycache__/
 *.pyc
+
+# Downloaded Google OAuth client files (hold the client secret)
+/json/
+client_secret_*.json

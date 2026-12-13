@@ -136,13 +136,13 @@ work; Google and Microsoft sign-in are planned; there's no admin panel for makin
 
 ## Deploying to Dreamhost
 
-1. Create the Dreamhost DB from the committed schema and seed files (not written yet; see
-   next step 2 in `docs/project_guide.md`). They include every migration so far. After that,
-   run any newer `db/migrations/*.sql` on it, in order (on an existing DB, that includes
-   `007_users_and_ownership.sql`: the accounts tables, and `008_decisive_action.sql`: new attributes,
-   `item.Source` and `item.GroupSize`, `009_user_identities.sql`: Google sign-in, and `010_characters.sql`: saved characters). Load the errata
-   with `php db/seed/import_errata.php` (it runs `docs/errata.sql`). Then load the catalog:
-   `php db/seed/import_catalog.php` (needs `config/config.php`; see `docs/project_guide.md`).
+1. Create a new DB from `db/schema.sql` (every table, through migration 010; MySQL 8) and
+   `db/seed/lookups.sql` (attributes, scales, sizes, skills, ...). Any newer `db/migrations/*.sql`
+   then run on it, in order; an existing DB runs each migration it hasn't had yet. Load the errata
+   with `php db/seed/import_errata.php` (it runs `docs/errata.sql`), then the catalog with
+   `php db/seed/import_catalog.php` (both need `config/config.php`). Or, for a one-step import
+   (e.g. on a host whose MySQL only its own servers can reach), dump the local DB's schema, lookups,
+   errata and public items into one file and run it with `mysql` over SSH (done for dev, 2026-12-13).
 2. Run `npm run build` in `client/`.
 3. Upload the contents of `public/` to the web folder (e.g. `~/silentspiritsgames.com/itemcreator/`).
 4. Upload `src/`, `lib/`, `config/`, and the gitignored `Fonts/` (for the PDF's running head) somewhere outside the web root (e.g. `~/itemcreator/`), then uncomment and set
@@ -156,5 +156,11 @@ work; Google and Microsoft sign-in are planned; there's no admin panel for makin
    `https://www.silentspiritsgames.com/itemcreator/itemcreator/auth/google/callback` (the folder,
    then the API path) and, for local development, `http://localhost:58967/itemcreator/auth/google/callback`.
 6. Choose PHP 8.1+ for the domain in the Dreamhost panel. The code runs on 8.0, but 8.0 is end-of-life.
+
+**Dev site (2026-12-13):** https://dev.silentspiritsgames.com at the domain root. Web folder
+`~/dev.silentspiritsgames.com`; `src/`, `lib/`, `config/` and `Fonts/` in `~/itemcreator-dev`
+(`SetEnv ITEMCREATOR_ROOT` in its `.htaccess`); DB `creatordev` on `mysql.dev.silentspiritsgames.com`
+(MySQL 8.4), reachable from the Dreamhost shell. Its Google client has the redirect URI
+`https://dev.silentspiritsgames.com/itemcreator/auth/google/callback`.
 
 Subfolder deployment works: the client uses relative URLs, and the app's own `.htaccess` overrides Joomla's rewrite rules in that folder.

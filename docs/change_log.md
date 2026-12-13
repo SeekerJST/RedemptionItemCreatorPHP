@@ -3,6 +3,16 @@
 Newest changes are at the top. See `docs/project_guide.md` for the project's purpose,
 current state, and the reasoning behind recurring patterns.
 
+## 2026-12-13: Deployed to the dev site
+
+- **https://dev.silentspiritsgames.com** runs the app at the domain root (PHP 8.4, MySQL 8.4 DB
+  `creatordev`). The DB was built from the new schema and lookups plus the errata (235) and the 182
+  public catalog items; no users or private items were copied. Checked over HTTPS: the item list,
+  scales, errata, the session check, Google sign-in's redirect (its own OAuth client), and PDF export.
+- **`db/schema.sql`** (all 20 tables, through migration 010) and **`db/seed/lookups.sql`** (attributes,
+  scales, sizes, item and limitation types, skills): a new DB no longer needs the old C# database.
+- `.gitignore` covers downloaded Google OAuth client files (`/json/`, `client_secret_*.json`).
+
 ## 2026-10-18: Starships export for the Roll20 sheet
 
 - **Gear JSON export gains `stats`** for starships: the Roll20 sheet's Starship-tab fields, resolved from

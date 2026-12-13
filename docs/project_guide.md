@@ -254,7 +254,7 @@ parameter still works.
   which is out of scope for now.
 - The Attacks summary (each attack with its sub-rows, and a name field) from the old code
   was never displayed there and hasn't been rebuilt.
-- Not deployed to Dreamhost yet.
+- Deployed to the dev site, https://dev.silentspiritsgames.com, on 2026-12-13 (see README "Deploying to Dreamhost"). Not on the live site yet.
 
 ## Decisions
 
@@ -301,9 +301,8 @@ Behavior kept from the old code, but worth confirming:
 
 ## Next steps
 
-1. **Commit the schema to the repo.** There's no schema or seed file yet, so the DB can't
-   be rebuilt from source. Add a schema dump (after migration 004) plus the lookup-table
-   seed data (`itemsize`, `attribute`, `attributescale`, `skills`, ...).
+1. **Done 2026-12-13:** the schema (`db/schema.sql`, through migration 010) and the lookup-table
+   seed data (`db/seed/lookups.sql`) are in the repo, so the DB can be rebuilt from source.
 2. **Check email deliverability** before deploying: SPF/DKIM for silentspiritsgames.com, so
    confirmation and reset emails don't land in spam.
 3. **Deploy to Dreamhost** following `README.md`: `public/` into the web folder, `src/` +
