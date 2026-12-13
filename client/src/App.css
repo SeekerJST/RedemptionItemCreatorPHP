@@ -279,6 +279,11 @@ p.account_message.error {
     font-weight: bold;
 }
 
+.account_field input[aria-invalid="true"] {
+    border-color: #ff8a80;
+    outline-color: #ff8a80;
+}
+
 p.account_links {
     display: flex;
     justify-content: space-between;

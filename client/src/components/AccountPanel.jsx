@@ -72,8 +72,41 @@ function ProviderButtons({ providers }) {
     );
 }
 
-const tooShort = (password) =>
-    password.length < MIN_PASSWORD ? `Passwords need at least ${MIN_PASSWORD} characters.` : null;
+/** What's wrong with a new password and its confirmation, or null. Checked before anything is sent. */
+const newPasswordProblem = (password, confirm) => {
+    if (password.length < MIN_PASSWORD) {
+        return `Passwords need at least ${MIN_PASSWORD} characters.`;
+    }
+    if (password !== confirm) {
+        return "The passwords don't match.";
+    }
+    return null;
+};
+
+/** The "type it again" field under a new password. */
+function ConfirmField({ value, onChange, password }) {
+    // Only once the confirmation is as long as the password, so it doesn't nag while typing.
+    const mismatch = value.length >= password.length && value !== '' && value !== password;
+    return (
+        <>
+            <Field
+                label="Confirm password"
+                type="password"
+                autoComplete="new-password"
+                required
+                value={value}
+                aria-invalid={mismatch}
+                aria-describedby={mismatch ? 'account_confirm_note' : undefined}
+                onChange={(e) => onChange(e.target.value)}
+            />
+            {mismatch && (
+                <p id="account_confirm_note" className="account_message error">
+                    The passwords don't match.
+                </p>
+            )}
+        </>
+    );
+}
 
 function SignInForm({ onSignedIn, onMode, providers }) {
     const [email, setEmail] = useState('');
@@ -106,12 +139,13 @@ function RegisterForm({ onMode, providers }) {
     const [displayName, setDisplayName] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
+    const [confirm, setConfirm] = useState('');
     const [sent, setSent] = useState(false);
     const { busy, message, setMessage, submit } = useSubmit();
     return (
         <form
             onSubmit={submit(async () => {
-                const problem = tooShort(password);
+                const problem = newPasswordProblem(password, confirm);
                 if (problem) {
                     setMessage({ kind: 'error', text: problem });
                     return null;
@@ -134,6 +168,7 @@ function RegisterForm({ onMode, providers }) {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
             />
+            <ConfirmField value={confirm} onChange={setConfirm} password={password} />
             <Message message={message} />
             <div className="account_actions">
                 <button type="submit" className="rd-button" disabled={busy || sent}>[Create account]</button>
@@ -167,11 +202,12 @@ function ForgotForm({ onMode }) {
 /** Reached from the reset email's link (?reset=...). */
 function ResetForm({ token, onSignedIn }) {
     const [password, setPassword] = useState('');
+    const [confirm, setConfirm] = useState('');
     const { busy, message, setMessage, submit } = useSubmit();
     return (
         <form
             onSubmit={submit(async () => {
-                const problem = tooShort(password);
+                const problem = newPasswordProblem(password, confirm);
                 if (problem) {
                     setMessage({ kind: 'error', text: problem });
                     return null;
@@ -189,6 +225,7 @@ function ResetForm({ token, onSignedIn }) {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
             />
+            <ConfirmField value={confirm} onChange={setConfirm} password={password} />
             <Message message={message} />
             <div className="account_actions">
                 <button type="submit" className="rd-button" disabled={busy}>[Set password]</button>
@@ -201,6 +238,7 @@ function ProfileForms({ user, onUserChange }) {
     const [displayName, setDisplayName] = useState(user.displayName);
     const [currentPassword, setCurrentPassword] = useState('');
     const [newPassword, setNewPassword] = useState('');
+    const [confirmPassword, setConfirmPassword] = useState('');
     const name = useSubmit();
     const password = useSubmit();
     const resend = useSubmit();
@@ -235,7 +273,7 @@ function ProfileForms({ user, onUserChange }) {
             </form>
             <form
                 onSubmit={password.submit(async () => {
-                    const problem = tooShort(newPassword);
+                    const problem = newPasswordProblem(newPassword, confirmPassword);
                     if (problem) {
                         password.setMessage({ kind: 'error', text: problem });
                         return null;
@@ -243,6 +281,7 @@ function ProfileForms({ user, onUserChange }) {
                     const result = await changePassword(currentPassword, newPassword);
                     setCurrentPassword('');
                     setNewPassword('');
+                    setConfirmPassword('');
                     if (!user.hasPassword) {
                         onUserChange({ ...user, hasPassword: true });
                     }
@@ -266,6 +305,7 @@ function ProfileForms({ user, onUserChange }) {
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
                 />
+                <ConfirmField value={confirmPassword} onChange={setConfirmPassword} password={newPassword} />
                 <Message message={password.message} />
                 <div className="account_actions">
                     <button type="submit" className="rd-button" disabled={password.busy}>{user.hasPassword ? '[Change password]' : '[Set password]'}</button>
