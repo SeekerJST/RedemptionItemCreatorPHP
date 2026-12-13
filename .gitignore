@@ -4,7 +4,7 @@ config/config.php
 # React build output (generated into the PHP web root by `npm run build`)
 public/assets/
 public/index.html
-public/vite.svg
+public/favicon*.png
 
 # Node
 node_modules/
