@@ -314,6 +314,41 @@ check('wrong method is a 405 with Allow', $status === 405 && ($headers['allow'] 
 [$status] = call('GET', "$base/nosuchaction");
 check('unknown action is a 404', $status === 404);
 
+echo "Characters\n";
+as_('anon');
+[$status, $body] = call('GET', "$base/characters/list");
+check('characters/list: nobody signed in gets an empty list', $status === 200 && json_decode($body, true) === [], "HTTP $status $body");
+[$status] = call('POST', "$base/characters/save", json_encode(['character' => ['name' => 'Smoke Hero']]));
+check('saving a character takes a signed-in account (401)', $status === 401, "HTTP $status");
+as_('c');
+[$status] = call('POST', "$base/characters/save", json_encode(['character' => ['name' => 'Smoke Hero']]));
+check('... with a confirmed email (403)', $status === 403, "HTTP $status");
+as_('a');
+[$status, $body] = call('POST', "$base/characters/save", json_encode(['character' => ['name' => 'Smoke Hero', 'concept' => 'Testing Everything', 'stats' => ['logical' => 7]]]));
+$characterId = json_decode($body, true)['characterID'] ?? '';
+check('characters/save creates a character (201)', $status === 201 && strlen($characterId) === 36, "HTTP $status $body");
+[$status, $body] = call('GET', "$base/characters/list");
+check('it shows in its owner\'s list', in_array($characterId, array_column(json_decode($body, true) ?? [], 'characterID'), true), $body);
+[$status, $body] = call('PUT', "$base/characters/save/$characterId", json_encode(['characterID' => $characterId, 'character' => ['name' => 'Smoke Hero II', 'concept' => 'Testing Everything']]));
+[$status2, $body2] = call('GET', "$base/characters/get/$characterId");
+$loaded = json_decode($body2, true);
+check('characters/save updates it; characters/get returns the whole character',
+    $status === 200 && $status2 === 200 && ($loaded['name'] ?? '') === 'Smoke Hero II' && ($loaded['character']['concept'] ?? '') === 'Testing Everything', "HTTP $status / $status2 $body2");
+[$status] = call('POST', "$base/characters/save", json_encode(['character' => ['name' => '   ']]));
+check('a character needs a name (400)', $status === 400, "HTTP $status");
+as_('b');
+[$statusGet] = call('GET', "$base/characters/get/$characterId");
+[$statusPut] = call('PUT', "$base/characters/save/$characterId", json_encode(['characterID' => $characterId, 'character' => ['name' => 'Stolen']]));
+[$statusDelete] = call('DELETE', "$base/characters/delete/$characterId");
+[, $listB] = call('GET', "$base/characters/list");
+check("someone else's character is a 404 to get, save or delete, and isn't listed",
+    $statusGet === 404 && $statusPut === 404 && $statusDelete === 404 && !in_array($characterId, array_column(json_decode($listB, true) ?? [], 'characterID'), true),
+    "HTTP $statusGet / $statusPut / $statusDelete");
+as_('a');
+[$status] = call('DELETE', "$base/characters/delete/$characterId");
+[$statusGone] = call('GET', "$base/characters/get/$characterId");
+check('characters/delete removes it (204, then 404)', $status === 204 && $statusGone === 404, "HTTP $status / $statusGone");
+
 echo "Accounts\n";
 as_('d');
 $email = 'smoke-d@example.invalid';

@@ -11,7 +11,9 @@ use SilentSpirits\ItemCreator\Auth\Session;
 use SilentSpirits\ItemCreator\Auth\UserRepository;
 use SilentSpirits\ItemCreator\Controller\AuthController;
 use SilentSpirits\ItemCreator\Controller\ItemCreatorController;
+use SilentSpirits\ItemCreator\Controller\CharacterController;
 use SilentSpirits\ItemCreator\Controller\ResourceController;
+use SilentSpirits\ItemCreator\Repository\CharacterRepository;
 use SilentSpirits\ItemCreator\Repository\ErrataRepository;
 use SilentSpirits\ItemCreator\Export\ItemPdfExporter;
 use SilentSpirits\ItemCreator\Http\HttpException;
@@ -73,7 +75,8 @@ final class App
         $action = strtolower($segments[$start + 1]);
         $rest = array_slice($segments, $start + 2);
 
-        // Accounts live under .../itemcreator/auth/{action}, the site's reference material under
+        // Accounts live under .../itemcreator/auth/{action}, saved characters under
+        // .../itemcreator/characters/{action}, the site's reference material under
         // .../itemcreator/resources/{action}; everything else is the item API.
         if ($action === 'auth') {
             $sub = strtolower($rest[0] ?? '');
@@ -81,6 +84,12 @@ final class App
             $rest = array_slice($rest, 1);
             $target = fn (): object => $this->auth();
             $label = "auth/$sub";
+        } elseif ($action === 'characters') {
+            $sub = strtolower($rest[0] ?? '');
+            $route = CharacterController::ROUTES[$sub] ?? null;
+            $rest = array_slice($rest, 1);
+            $target = fn (): object => new CharacterController(fn (): CharacterRepository => new CharacterRepository($this->db()), $this->auth());
+            $label = "characters/$sub";
         } elseif ($action === 'resources') {
             $sub = strtolower($rest[0] ?? '');
             $route = ResourceController::ROUTES[$sub] ?? null;

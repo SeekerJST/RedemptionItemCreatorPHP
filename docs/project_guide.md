@@ -52,12 +52,16 @@ core of the new SilentSpirits website. Keep conventions compatible with it.
 | `lib/dompdf/` | Dompdf 3.1.6, vendored from its release zip (it bundles its dependencies and `autoload.inc.php`; LGPL-2.1). |
 | `lib/pdf-fonts/` | The PDF's fonts: Andada Pro (static Regular/Bold/Italic, from huertatipografica/Andada-Pro) and Asimovian (from google/fonts), with their OFL licenses. |
 | `client/src/domain/statBlock.js` | An item as the book prints it: COMBAT, POWER, CAPABILITIES, EFFECTS, SOFTWARE sections of "Label: value" entries (the PDF export's input). |
-| `client/src/domain/exportJson.js` | The JSON export (`redemption-item`, version 1). |
+| `client/src/domain/exportJson.js` | The JSON export (`redemption-item`, version 1). Starships also carry `stats` for the Roll20 sheet's Import tab. |
+| `client/src/domain/roll20Stats.js` | A starship as the Roll20 sheet's fields (`{ attributes, repeating }`, contract `docs/roll20_import_contract.md` §4): every value resolved from the build. `isStarship()` decides which items get it. |
 | `src/Http/` | `Request`, `Response`, `HttpException`. |
 | `config/config.example.php` | Template for `config.php` (`db`, `allow_writes`, `app_url`, `mail`, `session`, `debug`). The real `config.php` holds the DB and mailbox passwords and is gitignored. |
 | `client/src/App.jsx` | Layout only: loads lookups, holds the item state (`useReducer`), derives the summary, renders the three panels. |
 | `client/src/domain/` | Pure logic, no React. `constants.js` (UI constants and attribute IDs), `costs.js` (row BP), `summary.js` (everything Panel 3 shows), `item.js` (item reducer and the API payload), `ruleRows.js` (item rows → rules rows), `inventory.js` (the Inventory tree by category). |
 | `client/src/domain/rules/sources.js` | Optional content: `SOURCES` (Decisive Action), `sourceEnabled()`. Rules, implementations, and catalog items from a supplement carry `source`; the app hides them unless the user switches that source on. |
+| `client/src/character/` | **The Character Creator's rules** (core pp154-164) as pure functions: `rules.js` (pools: 8 Tag, 10 Stat, 25 Skill, 35 Character Points; the Group Skill discount; Abilities, Tracks, checks), `data/skills.js` (Stats and Skills with their Stats and the Roll20 sheet's keys), `data/races.json` (the 11 playable races: Racial Tag rules and write-ups, extracted by `docs/character_tools/extract_races.py`), `state.js` (the editor's reducer), `roll20Export.js` (the Roll20 sheet's JSON: `{ name, attributes, repeating }`, its field names). Tests use the book's sample characters, Hans and Victor. |
+| `client/src/components/character/` | Tools › Character Creator: `CharacterPage` (Panel.01 the user's characters, the toolbar), `CharacterEditor` (Panel.02, in the book's order), `CharacterSummary` (Panel.03: pools, Abilities, Tracks, Target Numbers, checks). |
+| `src/Controller/CharacterController.php`, `src/Repository/CharacterRepository.php` | Saved characters under `itemcreator/characters/{list,get,save,delete}`: the client's JSON stored whole (migration 010), private to its owner. |
 | `client/src/hooks/useHashRoute.js` | The app's pages (`PAGES`: `#/gear`, `#/errata`) from the address's #fragment. The Gear Creator stays mounted while another page shows, so unsaved work survives. |
 | `client/src/components/errata/ErrataPage.jsx` | Resources › Errata: Panel.01 lists the books (the core book by section), Panel.02 their errata with was → now tables. Data from `itemcreator/resources/errata` (`ResourceController`, `ErrataRepository`), loaded into the DB by `db/seed/import_errata.php` from `docs/errata.sql`. |
 | `client/src/hooks/useOptionalSources.js` | The optional-content switches (off by default), remembered in the browser. The switch is at the top of the Inventory panel. |
@@ -208,6 +212,11 @@ parameter still works.
 - The full API is ported and verified against the running C# API: lookups are
   byte-identical, CSV output matches apart from fixes, and items saved by the C# version load correctly.
 - The smoke test passes all 79 checks.
+- **Character Creator** (2026-10-09, migration 010): single characters (no shared groups yet). Tags,
+  race (a dropdown of the book's 11 races with their write-ups, or typed in), Stats, Skills with the
+  Group Skill discount, Character Points (Refresh, Body, Income, XP), gear bought from the catalog at
+  its CC; live pools and checks; saved to the account; **Export for Roll20** writes the JSON the Roll20
+  sheet's planned import tab (its Phase 4, `F:\Projects\Redemption Roll20 Character`) will read.
 - **Site navigation and Errata** (2026-10-09): the nav bar has Tools (Gear Creator; Character Creator and
   System Generator to come) and Resources (Errata) menus. The site is meant to host three tools: this
   Gear Creator, a character creator (to start from `F:\Projects\Redemption Roll20 Character`), and the

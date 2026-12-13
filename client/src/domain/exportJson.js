@@ -5,8 +5,11 @@
 //   item              the item as the API saves it (toApiItem), plus each attribute row's name
 //                     (`attribute`), since AttributeName is a database ID
 //   summary           the totals the app computed: BP, Cost Rating, Power Slots, rule checks
+//   stats             starships only: the Roll20 sheet's fields, ready for its Import tab
+//                     (roll20Stats.js; docs/roll20_import_contract.md)
 
 import { toApiItem } from './item.js';
+import { starshipStats } from './roll20Stats.js';
 
 export const EXPORT_FORMAT = 'redemption-item';
 export const EXPORT_VERSION = 1;
@@ -20,6 +23,7 @@ export const EXPORT_VERSION = 1;
 export function itemExport(item, summary, attributes, now = new Date()) {
     const nameOf = new Map(attributes.map((a) => [a.AttributeID, a.AttributeName]));
     const apiItem = toApiItem(item, summary);
+    const stats = starshipStats(item, summary, { attributes });
     return {
         format: EXPORT_FORMAT,
         version: EXPORT_VERSION,
@@ -37,6 +41,7 @@ export function itemExport(item, summary, attributes, now = new Date()) {
             powerSlots: summary.powerSlots.map(({ gradeName, available, used, borrowed, short }) => ({ grade: gradeName, available, used, borrowed, short })),
             issues: summary.issues.map(({ severity, message }) => ({ severity, message })),
         },
+        ...(stats ? { stats } : {}),
     };
 }
 

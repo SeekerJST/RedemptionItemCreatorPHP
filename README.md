@@ -95,6 +95,10 @@ Accounts, under `itemcreator/auth/` (JSON bodies; most answer `{ "user": ... }`,
 | POST | `auth/resetpassword` | `{ token, password }`: sets it and signs in |
 | POST | `auth/updateprofile` | `{ displayName }` |
 | POST | `auth/changepassword` | `{ currentPassword, newPassword }` (no current password for an account made through Google) |
+| GET | `itemcreator/characters/list` | the signed-in user's characters `[{ characterID, name, updatedAt }]` (empty when signed out) |
+| GET | `itemcreator/characters/get/{id}` | `{ characterID, name, character }`; 404 if missing or someone else's |
+| POST / PUT | `itemcreator/characters/save[/{id}]` | `{ characterID?, character }`: creates or replaces; needs a confirmed account |
+| DELETE | `itemcreator/characters/delete/{id}` | 204; 404 if missing or someone else's |
 | GET | `itemcreator/resources/errata` | every errata entry (core book and supplements) in book order, each with its was → now changes; loaded by `db/seed/import_errata.php` |
 | GET | `auth/google/start` | sends the browser to Google's sign-in (a full-page navigation, not a fetch) |
 | GET | `auth/google/callback` | Google sends the browser back here; signs in and returns to the client with `?signin=google` or `?signin_error=<reason>` |
@@ -136,7 +140,7 @@ work; Google and Microsoft sign-in are planned; there's no admin panel for makin
    next step 2 in `docs/project_guide.md`). They include every migration so far. After that,
    run any newer `db/migrations/*.sql` on it, in order (on an existing DB, that includes
    `007_users_and_ownership.sql`: the accounts tables, and `008_decisive_action.sql`: new attributes,
-   `item.Source` and `item.GroupSize`, and `009_user_identities.sql`: Google sign-in). Load the errata
+   `item.Source` and `item.GroupSize`, `009_user_identities.sql`: Google sign-in, and `010_characters.sql`: saved characters). Load the errata
    with `php db/seed/import_errata.php` (it runs `docs/errata.sql`). Then load the catalog:
    `php db/seed/import_catalog.php` (needs `config/config.php`; see `docs/project_guide.md`).
 2. Run `npm run build` in `client/`.

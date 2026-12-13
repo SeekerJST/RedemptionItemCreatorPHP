@@ -1,0 +1,42 @@
+{
+  "format": "redemption-roll20-sheet",
+  "version": 1,
+  "name": "Security Escort/Corsair",
+  "attributes": {
+    "starshipSize": 3,
+    "starshipBody": 30, "starshipCurrBody": 30, "starshipCurrBodyHdn": 30,
+    "starshipHull": 3,
+    "starshipForceField": 0, "starshipForceFieldCurr": 0, "starshipFFRegen": 0,
+    "starshipPowerSlots": 8, "starshipPowerSlotsModerate": 3,
+    "starshipLifeSupport": 1,
+    "starshipMaxFuel": 8, "starshipCurrFuel": 8, "starshipCurrFuelHdn": 8,
+    "starshipCompRank": 3, "starshipCompScope": "Moderate",
+    "starshipEvasion": 3,
+    "starshipIntercept": 1,
+    "starshipInitMod": 0,
+    "starshipMissileSalvo": 0, "starshipMissileLaunchers": 0, "starshipMissileMagazine": 0
+  },
+  "repeating": {
+    "starshipWeapons": [
+      { "starshipWeaponName": "Main Battery", "starshipWeaponMultiplier": 2, "weaponType": "Energy" }
+    ],
+    "starshipDrives": [
+      { "starshipDriveName": "Reaction Drive", "starshipDriveScale": "Moderate", "starshipDriveManeuver": 3, "starshipDriveLim": "" },
+      { "starshipDriveName": "Gravitic Drive", "starshipDriveScale": "Major", "starshipDriveManeuver": 0, "starshipDriveLim": "" }
+    ],
+    "starshipComms": [
+      { "starshipCommsName": "Radio", "starshipCommsScale": "Moderate", "starshipCommsResource": 1 }
+    ],
+    "starshipTasks": [
+      { "starshipTaskName": "Gunnery", "starshipTaskRank": 15 }
+    ],
+    "starshipLimitation": [
+      { "starshipLimitationName": "Crew Requirement (2 skeleton, 5 full)" }
+    ],
+    "starshipTags": [
+      { "tagText": "Security", "tagRank": 2, "starshipTagType": "Equipment" },
+      { "tagText": "Float Like a Butterfly, Sting Like a Bee", "tagRank": 2, "starshipTagType": "Equipment" }
+    ]
+  },
+  "notes": []
+}

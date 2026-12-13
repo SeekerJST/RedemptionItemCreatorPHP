@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 /** The app's pages, by the key in the address (#/gear, #/errata), with the name the nav bar shows. */
 export const PAGES = {
     gear: 'Gear Creator',
+    character: 'Character Creator',
     errata: 'Errata',
 };
 

@@ -30,7 +30,7 @@ final class ItemRepository
     public function listItems(?int $userId): array
     {
         $stmt = $this->db->prepare(
-            'SELECT i.ItemID, i.ItemName, i.Category, i.Source, s.SizeName, i.CostRating, i.IsPublic
+            'SELECT i.ItemID, i.ItemName, i.Category, i.Source, i.GroupSize, s.SizeName, i.CostRating, i.IsPublic
                FROM item i
                LEFT JOIN itemsize s ON s.ItemSizeID = i.ItemSize
               WHERE i.IsPublic = 1 OR (? IS NOT NULL AND i.OwnerUserID = ?)
@@ -48,6 +48,7 @@ final class ItemRepository
             'CostRating' => $r['CostRating'],
             'IsPublic' => (bool) $r['IsPublic'],
             'source' => $r['Source'],
+            'groupSize' => $r['GroupSize'] !== null ? (int) $r['GroupSize'] : null,
         ], $stmt->fetchAll());
     }
 

@@ -1,8 +1,9 @@
-import { useMemo, useReducer, useState } from 'react';
+import { useEffect, useMemo, useReducer, useState } from 'react';
 import Starfield from 'react-starfield';
 import { signOut } from './api/authApi.js';
 import { deleteItem, downloadItemCsv, downloadItemPdf, fetchItem, saveFile, saveItem } from './api/itemCreatorApi.js';
 import AccountPanel from './components/AccountPanel.jsx';
+import CharacterPage from './components/character/CharacterPage.jsx';
 import ErrataPage from './components/errata/ErrataPage.jsx';
 import Inventory from './components/Inventory.jsx';
 import NavBar from './components/NavBar.jsx';
@@ -25,6 +26,9 @@ export default function App() {
     const { lookups, error } = useLookups();
     const { user, setUser, providers, notice, resetToken, clearLink } = useAuth();
     const page = useHashRoute();
+    // A tool stays mounted once visited, so its unsaved work survives a trip to another page.
+    const [visited, setVisited] = useState(() => new Set([page]));
+    useEffect(() => setVisited((pages) => (pages.has(page) ? pages : new Set([...pages, page]))), [page]);
     /** The account panel's form ('signIn', 'register', 'forgot', 'reset', 'profile'), or null when closed. */
     const [account, setAccount] = useState(resetToken ? 'reset' : null);
 
@@ -84,6 +88,11 @@ export default function App() {
                         </Panel>
                     )}
                 </div>
+                {visited.has('character') && (
+                    <div className="page" hidden={page !== 'character'}>
+                        <CharacterPage user={user} onLogin={() => setAccount('signIn')} />
+                    </div>
+                )}
                 {page === 'errata' && (
                     <div className="page">
                         <ErrataPage />

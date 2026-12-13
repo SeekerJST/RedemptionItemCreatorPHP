@@ -3,6 +3,49 @@
 Newest changes are at the top. See `docs/project_guide.md` for the project's purpose,
 current state, and the reasoning behind recurring patterns.
 
+## 2026-10-18: Starships export for the Roll20 sheet
+
+- **Gear JSON export gains `stats`** for starships: the Roll20 sheet's Starship-tab fields, resolved from
+  the build (`domain/roll20Stats.js`), per `docs/roll20_import_contract.md` §4. The sheet's Import tab reads
+  `stats` when the file has no top-level `attributes`. Other gear has no `stats` yet (weapons and armor,
+  §5, wait on the sheet).
+- What counts as a ship: at least Small, not sold per 10, with a Moderate or Major Drive that leaves the
+  planet (not Ground, Sea or Air), or a crewed (Life Support) Space-scale hull. Ship guns, the Vigilance
+  Missile/Range modules, missiles and ground vehicles are left out, since importing one would overwrite a
+  ship's Body and Hull.
+- Mapping, checked against the sheet's HTML: Body is the full track (Large default 50 + purchases), the
+  current Body/Fuel bars are percentages (100); Power Slots counts **Major** slots only (the sheet's label),
+  up to 12, and the Moderate slots go in `starshipPowerSlotsModerate` (no sheet field yet; the sheet side
+  is working out its slot checkboxes); Missile Salvo defaults to the launcher count; the Weapon Multiplier is the resolved 2x + upgrades; one weapon row per turret; Plasma is
+  Exotic with its Bleed; Maneuver rides on the Drive that carries it; an Ansible's Tangle is the comms
+  Resource; Anti-Missiles, Links, Cargo, Hangars and Modifiers ("Gunnery +1") go to Capabilities; Evasive
+  and Counter Missile Margins are left to the sheet (they're roll results). Tags are `Equipment`, or
+  `Free` for free tags.
+- Corrections to the hand-made `docs/corsair_sheet.json`: Body 110 (not 30), 6 Major Power Slots (not
+  10), Main Battery 4x (not 2), no Gunnery Task (the Corsair has a Gunnery +1 Modifier instead).
+- Tests (`roll20Stats.test.js`): the Corsair field by field, the Redemption-class Frigate, which catalog
+  items count as ships, and the export carrying `stats`.
+
+## 2026-10-09 (4): Character Creator (first version)
+
+- **Tools › Character Creator** (`#/character`), following the core rulebook's Commissioning chapter
+  (pp154-164): Concept and Trouble Tags; race from a dropdown of the 11 playable races (Racial Tag rules
+  and the opening of each race's write-up, with page numbers) or typed in; [Psionic] and Personal Tags
+  (8 Tag Points, leftovers to Refresh); the group's Tags and up to 3 Group Skills; Stats (10 points, 3 to 7);
+  Skills (25 points, the 2-for-1 Group Skill discount up to rank 4 on the first 10 points, specialties,
+  Profession's chosen Stat); Character Points (35 + XP) for anything past the pools, Refresh, Body, Income,
+  and gear from the catalog at its Character Creation cost (following the Decisive Action switch).
+- **XP and Bonus Points** block near the top: XP earned in play, plus bonus Character, Tag, Stat and
+  Skill Points a GM can grant beyond the starting pools; each grows its pool. (The Roll20 export carries
+  XP and bonus Character Points as the sheet's XP; the sheet has no bonus pools, so the export says so.)
+- **Panel.03** shows the pools, Detection / Discern / Initiative, Refresh, Body, Strain, each Skill's
+  Target Number, and the rule checks.
+- **Saved to the account** (`itemcreator/characters/...`, migration 010), private to its owner; saving
+  needs a confirmed account. Anyone can build one and **Export for Roll20**: the sheet's own JSON
+  (`{ name, attributes, repeating }`, its field names), for the sheet's planned import tab.
+- Tests: the book's sample characters Hans and Victor (two printed figures are book typos: Hans's
+  Stealth TN and Victor's Initiative); the smoke test covers saving, ownership, and deleting.
+
 ## 2026-10-09 (3): Site menus and the Errata page
 
 - **Nav bar menus:** Tools (Gear Creator; Character Creator and System Generator shown as coming soon) and

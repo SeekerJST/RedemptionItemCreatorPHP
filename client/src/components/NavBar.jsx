@@ -22,7 +22,7 @@ const MENUS = {
         label: 'Tools',
         entries: [
             { page: 'gear', label: PAGES.gear },
-            { label: 'Character Creator', note: 'Coming soon' },
+            { page: 'character', label: PAGES.character },
             { label: 'System Generator', note: 'Coming soon' },
         ],
     },

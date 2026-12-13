@@ -1,0 +1,187 @@
+{
+ "source": "Redemption core rulebook (docs/character_tools/extract_races.py)",
+ "races": [
+  {
+   "key": "human",
+   "name": "Human",
+   "tag": "Human",
+   "tagRules": "This Racial Tag refers to Humans raised in the Terran Sphere, the largest population of humanity in the Fourth Population. Abascians, Havenites, and Altered are all human variants but are different enough to have their own Racial Tags. Due to the extensive guidance of the Xan, all Terran Sphere humans gain [Psionic 1] for free. This does not mean that all Humans are trained in Psionics, but it does give all of them a base Strain track by default, and even untrained characters may freely invoke or condemn their [Psionic] Tag on attempts to Telepathically attune with them. Human characters may spend points from their Tag pool to increase the [Psionic] Tag beyond rank 1. Additionally, humanity’s evolutionary heritage as endurance hunters has persisted to the 27th century, and the [Human] Tag may be freely invoked on tests involving physical endurance and stamina.",
+   "tagRulesPage": 149,
+   "description": "The eight Core Worlds of the Terran Sphere form its backbone, and include such illustrious worlds as Earth, humanity’s cradle and most populous world; Mars, the Xan’s parting gift to humanity and the Terran Sphere’s birthplace; Hawking’s World, humanity’s first step to the stars; and Zanzibar, where the Shohan were stymied for the first time. These are the oldest colonized worlds and still hold the vast majority of humanity. The Sol system remains most of humanity’s home, with a significant fraction of the rest spread across the other systems. No two Core Systems are the same. For centuries, only starships bridged the black depths of space to bring periodic bursts of news from other worlds, leaving each of the worlds to form their own native cultures derived from the original settlers’ backgrounds. The broad pavilions and promenades of Hawking’s World’s Landing are not like the towering, dense arcologies of Earth or the sprawling, zeegee asteroid factory towns of Stella Insulum. Typically, most Core Worlds support populations of at least 1 billion, and as a result have more robust economies and infrastructure, enjoying a standard of living mostly unmatched elsewhere in the Fourth Population. General Purpose Printing Presses, the descendants of 3D printers and more commonly known as G3Ps, lead the many new methods of distributed manufacturing that have brought a level of material comfort previously available only for the wealthy elite, while those who want more than robot-extruded sundries can patronize thriving artisan communities with small-run and even hand-assembled pieces. As a result of their large populations, most of the Core Worlds are heavily urbanized, but with the exception of Earth their founders started with a clean slate.",
+   "descriptionPage": 87,
+   "tagRank": null,
+   "tagCost": 0,
+   "freePsionic": 1,
+   "noPsionic": false,
+   "extraTags": [],
+   "choice": null
+  },
+  {
+   "key": "abascian",
+   "name": "Abascian",
+   "tag": "Abascian",
+   "tagRules": "Abascians are genetically adapted to microgravity environments. This Racial Tag may be freely invoked on Skill tests made to move or operate in micro- or zero-gravity situations. Conversely, it acts as a Drawback on all Athletics Skill checks made in standard and high gravity. Their natural low-light vision lets Abascians freely invoke their Racial Tag on Detection Skill checks made in dim light situations. Abascians retain humanity’s capacity to freely invoke their Racial Tag for tests involving physical endurance or stamina.",
+   "tagRulesPage": 149,
+   "description": "Abascia’s founders followed a radical sect of the Church of Humanity Ascendant that arose in South America. Its members believed that in order to claim their promised destiny as angels of God, they would first need to forge themselves into beings like the Celestines who can dance across the stars unaided. To achieve this, they spent nearly 100 years in isolation engaged in genetic experiments on their children—far outside the rules established in the Confederacy’s bioethics laws. The result of their work is homo sapien abascia, a subtype of humanity who, while far from able to survive in space unaided, is uniquely suited to their chosen role as spacers. The Abascians, as a result of the almost nonexistent gravity in which they spend their lives, are much taller than the standard Terran human, with an average height of 214 cm and naturally lean physiques. Abascian feet have been modified into a second pair of elongated hand-feet that have a remarkably strong grasp but are not as dexterous as their true hands, and Abascians use all of their limbs effectively in space, using the lower hands for strength and their upper hands for more delicate tasks. When forced to endure gravity, the Abascians can curl their finger toes to walk, but they have a distinct pigeon gait and are much slower at walking or running than a baseline human. Instead, many prefer to climb from support to support, making leaps in the process that would seem death-defying to another human. Abascians also possess greater lung capacity, an improved sense of balance, and low-light vision similar to a cat’s, although with an increased tendency toward color blindness.",
+   "descriptionPage": 125,
+   "tagRank": null,
+   "tagCost": 0,
+   "freePsionic": 0,
+   "noPsionic": false,
+   "extraTags": [],
+   "choice": null
+  },
+  {
+   "key": "havenite",
+   "name": "Havenite",
+   "tag": "Havenite",
+   "tagRules": "As a strongly communal society, all Havenites may freely invoke their Racial Tag on Social-class Skill tests. Due to their society’s extensive application of eugenics, Havenite characters may choose one Skill at character creation for which they may also freely invoke their Racial Tag. Their Racial Tag becomes a Drawback when operating alone for any significant length of time, as Havenites’ communal culture leaves them ill at ease when not surrounded by others. If a Havenite’s origin is discovered, the Tag generates consequences for the character, as most of the Fourth Population considers them nothing more than spies or pirates. Despite their extensive genome-shaping, Havenites retain humanity’s capacity to freely invoke their Racial Tag for tests involving physical endurance or stamina.",
+   "tagRulesPage": 149,
+   "description": "In the aftermath of the Colonial War, a group of hardline Colonists and dissidents rebelled, kidnapped a number of early Terran Sphere luminaries, and disappeared along with tens of thousands of sympathizers. For generations they were thought to be lost, their ships drifting somewhere in the void. Their descendants’ sudden return marked a new period of turbulence as Havenite privateers and agents seek to destabilize the Terran Sphere. At first glance, there are few noticeable differences between the Havenite branch of humanity and their Terran Sphere kin. Most Havenites have medium complexions, usually with brown hair and eyes, but draw from a diverse set of human ethnicities. However, time and choice have created significant differences between the two branches of humanity. Havenites practice widespread genetic manipulation; lacking terraforming support, the original Havenites altered themselves to suit their environments. However, these modifications go beyond what’s required for simple survival—every Havenite child is modified from conception, often specialized to fill a specific role in Havenite society, such as intellectual pursuits or military service. Most such modifications are equivalent to similar gene mods in the Terran Sphere, although those procedures are usually performed well after birth. One exception, unique to the Havenite military, is the Navigator. Debriefings of captured Havenites and autopsies of recovered bodies revealed extensive modifications, both technological and biological, that allow Navigators to directly interface with Havenite ships in lieu of a ship’s astrogation system.",
+   "descriptionPage": 111,
+   "tagRank": null,
+   "tagCost": 0,
+   "freePsionic": 0,
+   "noPsionic": false,
+   "extraTags": [],
+   "choice": {
+    "kind": "skill",
+    "count": 1,
+    "label": "One Skill the Racial Tag may also be freely invoked on"
+   }
+  },
+  {
+   "key": "altered",
+   "name": "Altered",
+   "tag": "Altered",
+   "tagRules": "Humans who have come into contact with Shohan technology and survived are transformed by the result. Unlike most Racial Tags, Altered characters must spend a point from the Tag pool to purchase [Altered], which is treated as a rank 2 Tag. This Tag may be freely invoked on Athletics and Detection checks, reflecting the nanotech enhancement of their bodies. The nanotechnology allows Altered to use captured Shohan tech without penalty, and when so doing may also freely switch this Tag to use Meditation in place of the appropriate skill. Altered are so attuned to the use of Force Fields that they may spend Action Points to repair fields as if it were their Body Track, but without gaining any [Wound] Drawback ranks (see the Combat chapter). The stigma of having been so deeply changed by enemy technology makes [Altered] a Drawback in almost all social situations. Additionally, the Shohan themselves have become aware of the Altered phenomenon and hunt Altered down, though to what end remains uncertain. If a Shohan knows an Altered character is present, this Tag generates consequences; in combat, Shohan prefer to target Altered over other characters.",
+   "tagRulesPage": 149,
+   "description": "Among the Shohan’s features, the most striking is their fundamental and pervasive nanosyncretic augmentation. This nanosync provides direct access to Shohan technology, biological regulation, and enhancement. Alarmingly, their nanosync can jump species into humans, creating hybrids known collectively as the Altered. Some subjects claim to have been infected by casual contact with a Shohan, but most others appear to be infected by contact with active Shohan technology. Many prisoners freed from the Shohan claim to have been the subject of medical experiments, but no reliable transmission vector has been identified aside from deliberate infection by a Shohan. After infection, the transformation starts within a few minutes to a few days. Subjects enter a near-comatose state for several days as the Shohan nanosync integrates with the subject’s body. This transformation is extremely trying, with up to half of all subjects dying from complications. On Artemis III, where they have the most experience with the Altered, immunosuppressants reduce many of these complications and improve the odds of survival to 75%. Subjects’ experience of this time is highly variable, with reports of unusual dreams, hyperawareness, or a sense of collective consciousness. These are generally presumed to be hallucinations brought about by changes in the subjects’ brain chemistry, though many subjects insist otherwise. Once the transformation is complete, subjects display most of the superficial traits common to the Shohan. Glowing circuitry is evident in their eyes and skin, while the fingernails thicken and harden for use as data jacks. The integrated nanosync provides an interface for Altered to intuitively use Shohan technology while predisposing them to a state of peak health and fitness.",
+   "descriptionPage": 91,
+   "tagRank": 2,
+   "tagCost": 1,
+   "freePsionic": 0,
+   "noPsionic": false,
+   "extraTags": [],
+   "choice": null
+  },
+  {
+   "key": "thral",
+   "name": "Thral",
+   "tag": "Thral",
+   "tagRules": "Like [Altered], this Racial Tag must be purchased with a point from the Tag pool and counts as a rank 2 Tag. A Thral’s extremely durable physiology renders them effectively immune to inhaled or ingested toxins. They suffer no ill effects from exposure to hard vacuum and may eat almost anything and gain some manner of nutritional value from it. They lack of digits for precision manipulation of objects, making their Racial Tag a Drawback against physical tests involving fine motor control and Athletics Skill tests. Thral are innate Telekinetics, receiving [Psionic 1] for free during character generation, including a base Strain track. Untrained Thral may also freely create 0-strain Telekinetic effects, such as lifting and manipulating objects that other species would use by hand. Like Terran Sphere humans, Thral may spend points from their Tag pool to increase the [Psionic] Tag beyond rank 1. Finally, the Thral do not fare well in tight enclosures, and their inherent claustrophobia makes their Racial Tag a Drawback when they operate in close confines.",
+   "tagRulesPage": 150,
+   "description": "The Thral are an orphaned race, all descended from a collection of eggs entrusted to the care of humanity by the Celestines. No one knows where or how such a bizarre species evolved, let alone gained sentience, to become one of the Fourth Population’s most psionically gifted races. Thral have an egg-shaped body with large eyes and large stiff fins on either side. An adult Thral’s body is 130-145 cm in length. At the base of their torso are 12 tentacles. Eight of these are the short feeding tentacles which are about 10 cm in length surrounding the mouth. The remaining four are thick and elongated to 30-40 cm with an internal triple-jointed skeleton ending in a blunt bulbous pad. The Thral use these to walk and support their weight. Their legs’ triple-jointed structure allows them to lower their feeding tentacles directly over food. The only human clothing a Thral can wear are skirts and kilts, which they’ve adapted to their own use. Skin colors are usually brown, red, orange, or yellow, with a few having patches of two or more colors, and its texture is rough and granite-like. More than one biologist has vented their frustration with Thralan anatomy. Science knows little about how such a being could have evolved, and gaps in the Celestineprovided data, particularly concerning their native environment, are enough to drive scientists to despair. The biochemical hodgepodge of silicon- and carbon-based substances alone can make an investigator swear off further inquiry. Some hypothesize that the Thral evolved on a gas giant’s moon with a highly elliptical orbit that subjected them to extreme temperatures and atmospheric conditions, as they can survive in space for long periods of time and the intense heat and pressure of deep-sea vents for short stints.",
+   "descriptionPage": 132,
+   "tagRank": 2,
+   "tagCost": 1,
+   "freePsionic": 1,
+   "noPsionic": false,
+   "extraTags": [],
+   "choice": null
+  },
+  {
+   "key": "chiron",
+   "name": "Chiron",
+   "tag": "Chiron",
+   "tagRules": "As a result of their quadrupedal nature, Chirons may freely activate their Racial Tag on all Athletics tests for movement in open terrain. However, this Racial Tag becomes a Drawback for movement through especially rough terrain and Athletics tests involving climbing. Their historically frequent warfare lets them spend 1 AP to invoke or burn their Racial Tag on attack tests in combat—note that unlike most Racial Tag applications, this is not free. Their fragmented consciousness means [Chiron] can act as a Drawback on Initiative and Reaction tests, but also means Chirons are especially hard to convince, allowing them to use their Racial Tag as a Drawback against anyone trying to succeed at a Persuade Skill check against a Chiron.",
+   "tagRulesPage": 150,
+   "description": "Survivors of a nuclear war on their own homeworld of Chira, the expansionist Chirons were the first Fourth Population race encountered by humanity and the first via the Shivan Gate at St. Gereon’s Hub. The two species have had a long and prosperous relationship for the last two centuries, one perhaps cemented by the physical distance between the two empires. Like humanity, the Imperial Chiron Star League is a large interstellar concern, second only to the Terran Sphere among the younger races. They remain cautious allies of the Terran Sphere in The War with the Shohan, largely due to their previous experiences with the Shohan. The average adult Chiron stands between 1.8 and 2 meters tall, with the females standing taller and leaner. Like most species on Chira, Chirons are hexapods, possessing four legs and two arms. Their J-shaped torsos sport pairs of legs at either end of the hook, and what would be the middle and lower pelvis of other native organisms are fused in the Chirons, giving them a scuttling motion when they walk. Their arms end in six-fingered hands with thumbs on either side, and their necks stretch far above their shoulders. Chirons have long, narrow faces, the nose and upper lip forming a downward-pointing muzzle. The vertically slitted eyes can be green, gold, brown, or rarely a deep purple that marks those with imperial blood. Long fur stretches from their heads to the middle of their backs and may naturally be brown, black, or a shade of red, though most dye their hair in intricate patterns. Sexes are very fluid in the Chiron biosphere; terrestrial analogues either frequently change sex or are hermaphrodites.",
+   "descriptionPage": 107,
+   "tagRank": null,
+   "tagCost": 0,
+   "freePsionic": 0,
+   "noPsionic": false,
+   "extraTags": [],
+   "choice": null
+  },
+  {
+   "key": "mendicant",
+   "name": "Mendicant",
+   "tag": "Mendicant",
+   "tagRules": "Having evolved on a world of such noxious gases and harsh atmosphere, the Mendicant Racial Tag provides an effective immunity to most common forms of chemical toxins and poisons. Their predisposition towards acts of charity allows Mendicants to freely invoke this Racial Tag on Social-class Skill tests and freely edit off this Tag in circumstances where people may have benefited from such charity or otherwise believe in their reputation. However, this Racial Tag may become a Drawback on Social-class Skill tests or create consequences when dealing with people who know of the Mendicant’s alliance with Haven or know of and despise their slavery policies.",
+   "tagRulesPage": 150,
+   "description": "Despite living in one of the most poisonous life-bearing environments known to the Fourth Population, the Mendicants have worked tirelessly to improve not just their own conditions but also the condition of sentients throughout charted space. However, their controversial policies at home and equally questionable political allies have tainted that image for many. The Mendicant race evolved on the most toxic world to ever support life by most races’ standards: Crescendo, the world’s human designation as the Mendicant name is difficult to pronounce, is awash in a thick toxic haze spewed from its hundreds of active volcanoes. Constant exposure to this chemical soup of an atmosphere grants Mendicants an impressive resistance to poisons that would kill hundreds from another race. Mendicants evolved on mountains in the southern hemisphere, where the altitude affords cooler conditions and cleaner air. Physically, they are tall, lean, raptoresque bipeds standing between 1.8 and 2 meters tall and 2-3 meters long, including their thin whip-like tails. They appear to be coated in short, fine purple fur-like cilia that clean toxic particles from their skin. They have two legs but lack arms as humans would understand the term, instead possessing two heavily muscled mouth-trunks that end in four thumb-like digits set at 90 degree angles from each other. In the center of each arm is a tube, similar to an esophagus, that connects to the Mendicant’s digestive system. The front and back digits are longer and more powerful than the right and left pair and are used to hold on to food while the horizontal pair break it into smaller pieces and feed it to the mouth.",
+   "descriptionPage": 121,
+   "tagRank": null,
+   "tagCost": 0,
+   "freePsionic": 0,
+   "noPsionic": false,
+   "extraTags": [],
+   "choice": null
+  },
+  {
+   "key": "hadiian",
+   "name": "Hadiian",
+   "tag": "Hadiian",
+   "tagRules": "Due to their nocturnal nature, Hadiians may freely invoke their Racial Tag on any Detection checks in dim light situations; however, it becomes a Drawback against Detection in bright light. The health issues that have plagued the Hadiians ever since their sun changed phase means that this Tag may be used by the GM to create minor health-related consequences. When these consequences are resolved, the Racial Tag never disappears back into the Refresh Rating pool. Due to their very different methods of accessing Psionics, Hadiians may not purchase the standard [Psionic] tag. Instead, with GM permission, they may purchase the [Necromancer] tag, which allows access to the Necromancy skill (fully detailed in the Apocryphal Skills section of the Psionics chapter). All Hadiians gain a [Medium] Tag, which allows a Hadiian to skill switch their Meditation roll for one other skill of their choice; However, this skill must have been possessed by someone who died in the Hadiian’s presence. If this death did not occur during gameplay, the player may spend Action Points to edit to this end pending GM approval.",
+   "tagRulesPage": 150,
+   "description": "Nomads born on a dying world, their bodies afflicted by millennia of radiation poisoning, Hadiians are an often morbid race: fatalistic in outlook and obsessed with death. They build vast tomb ships filled with immense treasure in homage to their silent passengers. They claim to speak with the dead—and they could be right. Second to the Shohan, Hadiians bear the most resemblance to humanity among the Fourth Population. Hadiians are slightly shorter than humans, averaging about 165 cm in height, and have a slighter build. Unmarred Hadiians have alabaster skin with a faint bioluminescent sheen to it, refined facial features, and large black eyes with dreadlock-like dark spines down the back of their head in place of hair. Teardrop crystalline structures known a Geist gems adorn their foreheads, created by gland underneath. Males have two vestigial ramlike horns that curve back from their temples. Their gross anatomy is relatively similar to humanity’s, and this idealized state is considered relatively attractive in aesthetic terms. Each limb ends in four digits; on their hands, Hadiians possess three fingers and one triple jointed thumb. Unlike humans, Hadiians have an elongated foot structure similar to terrestrial mammals and walk on their toes, likening them to satyr from Greek mythology save that their legs end in toes rather than cloven hooves. Thanala is a medium G-type star slightly older than Sol with 10 planets, of which Hadiia is the second planet in orbit. Hadiia is slightly larger than Earth with 1.05g at its surface; two-thirds of its surface is covered with water, with its dry land divided into six continents and several large islands.",
+   "descriptionPage": 115,
+   "tagRank": null,
+   "tagCost": 0,
+   "freePsionic": 0,
+   "noPsionic": true,
+   "extraTags": [
+    "Medium"
+   ],
+   "choice": null
+  },
+  {
+   "key": "kriak",
+   "name": "Kriak",
+   "tag": "Kriak",
+   "tagRules": "There are two distinct variants of Kriak for Tag purposes. A Kriak player may choose Social or Technical skills. The Racial Tag functions as a free invocation for the chosen set of Skills and a Drawback for the other set. Once chosen, this will not alter through play. Given their natural adaptation to zero-g environments, the Racial Tag may also be freely invoked for any tests made to move or operate in micro- or zero-gravity environments. The Tag also functions as a free invocation for Detection tests in dim lighting, but becomes a Drawback in especially bright light. Finally, due to the extensive storytelling and Dream Time traditions of the Kriak, this Tag may be freely invoked by anyone attempting to persuade a Kriak as long as they are using some form of narrative or storytelling device.",
+   "tagRulesPage": 150,
+   "description": "With their long legacy of predation on other races’ shipping, the Kriak have created a reputation for themselves as little better than vermin of the space ways. However, their cobbled-together craft have traveled more extensively than any other active race’s, making the information and artifacts they possess highly sought by others. Kriak have long, thick, flat bodies ranging from 170 to 200 cm long, ending in a tail comprising about one-quarter of their length. Their skin is comprised of small iridescent scales that brighten around the eyes, and their fore limbs are significantly longer than their rear limbs; like terrestrial apes, they can walk on their rear limbs but prefer to move about on all four when they must endure gravity. Each of their limbs ends in three long manipulative digits, with one finger and two thumbs on each hand-foot. Although a Kriak’s head is about the same size as a human’s, their body shape makes it look small in comparison. The cranium houses four eyes and ends in a short muzzle containing sharp teeth. One pair of eyes at the temples is devoted to seeing movement at long distances and any angle. The other, smaller pair faces forward and provides more precise vision. Kriak see in a slightly higher spectrum than humans and can see ultraviolet, but not red, light. Kriak are almost exclusively carnivorous, eating only minimal vegetable matter to obtain certain nutrients. The Kriak avoid gravity whenever possible. They maintain gravity only in the nursery sections of their ships. In microgravity, they use their long arms and tail to quickly maneuver. This also contributes to their raids as they can outmaneuver defending crews.",
+   "descriptionPage": 118,
+   "tagRank": null,
+   "tagCost": 0,
+   "freePsionic": 0,
+   "noPsionic": false,
+   "extraTags": [],
+   "choice": {
+    "kind": "option",
+    "options": [
+     "Social",
+     "Technical"
+    ],
+    "label": "Skill set the Racial Tag invokes freely (the other set is a Drawback)"
+   }
+  },
+  {
+   "key": "sindir",
+   "name": "Sindir",
+   "tag": "Sindir",
+   "tagRules": "Due to their enormous size, the Sindir Racial Tag freely generates consequences for any situation where they simply won’t fit, which includes most standard vessels made by other Fourth Population races. Their asocial nature makes the Tag a Drawback on social checks. However, their keen senses provide free invocations on Detection tests. Their inherent ability to fly in most atmospheres may create free edits on this Tag for most movements. Finally, Sindir have strong, inherited genetic memories. At creation, a Sindir chooses two Skills, one of which must have at least 1 Skill rank. They may freely skill switch on this Tag between those chosen skills. The chosen skills cannot be changed during play.",
+   "tagRulesPage": 150,
+   "description": "Of all the races humankind has encountered from the Fourth Population, the mysterious Sindir are perhaps the most alien, with a physiology, outlook, and technology far divorced from the rest of the Fourth Population. Unlike every other race humanity has encountered, the Sindir did not evolve upon a terrestrial world. They instead sprang from an unknown gas giant, the only occurrence of such a sentient genesis that humanity has yet encountered. A giant gas bag provides the Sindir with buoyancy in its native environment, while two large sail fins allow them to catch the winds. These fins can fold into intricate patterns to adjust a Sindir’s speed against the wind. Another smaller tail-fin pair set vertically serves as rudders. On their underside is a ridge that contains most of the Sindir’s vital organs; small in comparison to the rest of the body, it is still twice a human’s size and weight. The “head” is actually an aerodynamic hood, within which are the Sindir’s manipulative appendages. A long, large prehensile trunk about half the length of the central body is the dominant limb, with three sets of four manipulative limbs, each set shorter and closer to the central maw, similar to a Terran lamprey’s. The outer set has four joints, with one fewer joint in each subsequent set. Though they sense a far greater range of the electromagnetic spectrum than humans, Sindir use sight more like a radar system than what humanity would understand as vision. In their native environment, Sindir navigate using a combination of this positional vision and natural sonar. In addition their ability to analyze chemicals—their sense of “smell”, as it were—is far more acute, and their language is expressed through a combination of chemical emissions and gestures.",
+   "descriptionPage": 134,
+   "tagRank": null,
+   "tagCost": 0,
+   "freePsionic": 0,
+   "noPsionic": false,
+   "extraTags": [],
+   "choice": {
+    "kind": "skill",
+    "count": 2,
+    "label": "Two Skills to switch between freely (one with at least 1 rank)"
+   }
+  },
+  {
+   "key": "teuthid",
+   "name": "Teuthid",
+   "tag": "Teuthid",
+   "tagRules": "Newcomers to the Fourth Population, these invertebrates are equally at home in the seas and trees. Their strong natural sense of equilibrium means allows this Racial Tag to be freely invoked on any checks involving complex three-dimensional maneuvering, such as climbing, swimming or piloting. However, their body shape makes it hard for them to operate in certain circumstances, so the Tag becomes a Drawback for any Athletics tests for movement across open ground. As an originally aquatic species, the Racial Tag may also create consequences when they are kept away from access to enough water to keep themselves at least moist. Their innate curiosity allows them to freely invoke this Tag on any check involving research or extensive exploration, but may also form consequences based on their overly inquisitive nature. Finally, their biology does not react particularly well to implants, and this Tag may be used to cause consequences on any Teuthid who chooses to augment their body in such ways.",
+   "tagRulesPage": 151,
+   "description": "A recent addition to the Fourth Population’s spacefaring cultures, the Teuthid have been blessed with one of the most active Shivan Gate hubs in known space. While trade through the Gate has brought a rush of technological and economic improvements to the Teuthid, they struggle to assimilate these diverse and often disruptive changes. The Teuthid are an arboreal and amphibious race that evolved in the swampy woodlands along the coasts and rivers of Chass, the Teuthid homeworld. They are invertebrates who use a modified structure of air bladders and tendonlike connective tissue to maintain their internal structure. Their flesh is a mottled brown with blueshaded flanks and limbs to matching the form of chlorophyll that evolved on Chass. They have a mushroom-like body comprised of two separate pressurized compartments, a head and a torso. The head contains the eyes, central nervous system, a heart, and the central lung, while the lower torso contains the digestive tract and two more hearts, with the bottom branching into eight limbs. Air from the central lung circulates through the entire air bladder system, and a Teuthid can spend several hours underwater before needing air. They are excellent swimmers and climbers but struggle with walking on open ground; as a result, Teuthid cities are often described as a cross between Venice and a jungle gym. Their nervous system, while centered in the “head”, is more distributed than a human’s, with major nerve structures in each of the limbs granting them the ability to use each arm independently, such as climbing to one of their tree-like lofts while working on a business report. Their double habitats, both arboreal and aquatic, give the Teuthids remarkable spacial acuity.",
+   "descriptionPage": 128,
+   "tagRank": null,
+   "tagCost": 0,
+   "freePsionic": 0,
+   "noPsionic": false,
+   "extraTags": [],
+   "choice": null
+  }
+ ]
+}
