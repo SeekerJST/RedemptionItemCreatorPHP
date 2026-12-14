@@ -21,10 +21,15 @@ export function fromSaved(characterID, saved) {
     };
 }
 
-/** A gear catalog entry (getallitems) as a character's gear row. */
+/**
+ * A gear catalog entry (getallitems), or an entry from a campaign's gear list, as a character's gear
+ * row. campaign: the campaign's name for campaign gear, so the row still says where it came from
+ * after the character moves on.
+ */
 export function gearFromItem(item) {
     const cr = Number(item.CostRating) || 0;
-    return { id: newId(), itemID: item.itemID, name: item.itemName, size: item.itemSize, cr, cc: ccOf(cr), groupSize: item.groupSize ?? null };
+    const row = { id: newId(), itemID: item.itemID, name: item.itemName, size: item.itemSize, cr, cc: ccOf(cr), groupSize: item.groupSize ?? null };
+    return item.campaign ? { ...row, campaign: item.campaign } : row;
 }
 
 const LISTS = { personalTags: () => ({ id: newId(), text: '', rank: 1 }), groupTags: () => ({ id: newId(), text: '', rank: 1 }), skills: () => ({ id: newId(), key: '', specialty: '', secondStat: '', rank: 1 }) };

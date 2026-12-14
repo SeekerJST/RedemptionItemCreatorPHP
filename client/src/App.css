@@ -1314,3 +1314,106 @@ div.item_description label {
     background-color: rgba(17, 20, 31, 0.45);
     resize: none;
 }
+
+/* ---- Campaigns ---------------------------------------------------------------------- */
+form.cc_row,
+label.cc_row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 5px;
+}
+
+form.cc_row .rd-field,
+label.cc_row .rd-field {
+    padding: 3px 6px;
+}
+
+label.cc_campaign {
+    margin: 6px 0 10px;
+}
+
+label.cc_campaign > span:first-child {
+    color: var(--rd-steel);
+    font-size: 0.85em;
+}
+
+/* The Character Creator's editor, locked while viewing someone else's character. */
+fieldset.cc_lock {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+}
+
+p.invite_banner .rd-button {
+    margin-left: 4px;
+}
+
+p.camp_empty {
+    margin: 12px 4px;
+}
+
+div.camp_invites {
+    margin: 6px 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--rd-hairline);
+}
+
+div.camp_invite {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 8px;
+    font-size: 0.9em;
+}
+
+form.camp_form {
+    margin-bottom: 8px;
+}
+
+textarea.camp_description {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 4px 6px;
+    resize: vertical;
+}
+
+p.camp_text {
+    white-space: pre-line;
+    margin: 4px 0 8px;
+}
+
+span.camp_text {
+    display: block;
+    font-style: italic;
+}
+
+ul.camp_rows {
+    list-style: none;
+    margin: 0 0 6px;
+    padding: 0;
+}
+
+ul.camp_rows > li {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 4px 0;
+    border-bottom: 1px solid var(--rd-hairline);
+}
+
+ul.camp_rows > li > :first-child {
+    flex: 1 1 12em;
+    min-width: 0;
+}
+
+ul.camp_rows > li.camp_review > .cc_row {
+    flex: 1 1 100%;
+    margin: 2px 0 0;
+}
+
+ul.camp_rows a {
+    color: var(--rd-gold-bright);
+}

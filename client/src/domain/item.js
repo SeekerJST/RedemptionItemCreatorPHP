@@ -207,7 +207,8 @@ export function fromApiItem(apiItem) {
     return {
         ...createInitialItem(),
         itemId: apiItem.itemID ?? null,
-        isPublic: Boolean(apiItem.IsPublic),
+        // Read-only: a public item, or one the viewer can't change (a campaign's approved gear copy).
+        isPublic: Boolean(apiItem.IsPublic) || apiItem.canEdit === false,
         name: apiItem.itemName ?? '',
         size: apiItem.itemSize ?? '',
         category: apiItem.category ?? '',

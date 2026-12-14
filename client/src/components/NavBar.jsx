@@ -23,6 +23,7 @@ const MENUS = {
         entries: [
             { page: 'gear', label: PAGES.gear },
             { page: 'character', label: PAGES.character },
+            { page: 'campaigns', label: PAGES.campaigns },
             { label: 'System Generator', note: 'Coming soon' },
         ],
     },

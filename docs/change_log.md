@@ -3,6 +3,27 @@
 Newest changes are at the top. See `docs/project_guide.md` for the project's purpose,
 current state, and the reasoning behind recurring patterns.
 
+## 2026-12-13 (2): Campaigns (branch `campaigns`)
+
+- **Tools › Campaigns** (`#/campaigns`). Whoever starts a campaign is its GM. The GM invites players
+  by email (a link that works 14 days; someone without an account signs up first, and the browser
+  keeps the link meanwhile), withdraws invitations, and removes players. Players answer invitations
+  on the page or from the link's banner, and can leave.
+- **Gear list:** players submit gear they built; submitting saves a **frozen copy** (an item with no
+  owner, so nobody can edit it) for the GM to approve or reject, with an optional note. The GM's own
+  gear goes straight on. Approving a resubmitted item supersedes its old version; characters that
+  took the old one keep it. Gear on the list opens read-only in the Gear Creator (`#/gear?item=`).
+- **Characters:** one campaign at a time, set from the Character Creator's Campaign picker or the
+  campaign's page; the GM can take one out. Everyone in the campaign can view its characters
+  read-only (`#/character?view=`). A character's gear search also offers its campaign's gear list,
+  and that gear keeps the campaign's name ("from ...").
+- **API:** `itemcreator/campaigns/...` (`CampaignController`, `CampaignRepository`), migration 011,
+  `db/schema.sql` regenerated. `getitem` now says `canEdit`; `characters/get` says `readOnly`,
+  `ownerName` and `campaign`.
+- Tests: the smoke test's Campaigns section (33 checks); `state.test.js` (campaign gear rows,
+  `pageHref`).
+- **Deploying:** run `db/migrations/011_campaigns.sql` on the server's database first.
+
 ## 2026-12-13: Deployed to the dev site
 
 - **https://dev.silentspiritsgames.com** runs the app at the domain root (PHP 8.4, MySQL 8.4 DB

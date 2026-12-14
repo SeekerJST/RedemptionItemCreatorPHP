@@ -14,7 +14,7 @@ const LIVE_ATTRIBUTE_FIELDS = ['AttributeName'];
 /** "+3" for a power source, the slot count for a power user, blank otherwise. */
 const powerLabel = ({ provides, uses }) => (provides ? `+${provides}` : uses ? String(uses) : '');
 
-const READ_ONLY_HINT = 'Public items are read-only: copy it to make changes';
+const READ_ONLY_HINT = 'This item is read-only: copy it to make changes';
 
 /**
  * Panel 2: the item's name, category, and size, and its Tags, Attributes, and Limitations grids.

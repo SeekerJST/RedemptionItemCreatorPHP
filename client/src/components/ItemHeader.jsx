@@ -1,6 +1,6 @@
 import { Button } from '@svar-ui/react-core';
 
-const READ_ONLY_HINT = 'Public items are read-only: copy it to make changes';
+const READ_ONLY_HINT = 'This item is read-only: copy it to make changes';
 
 /**
  * New/Save/Copy/Delete toolbar, item name, category, and size picker.

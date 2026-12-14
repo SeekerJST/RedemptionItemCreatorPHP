@@ -331,7 +331,7 @@ export default function CharacterEditor({ character, dispatch, summary, catalog,
                             {gearMatches.map((item) => (
                                 <li key={item.itemID}>
                                     <button type="button" onClick={() => { dispatch({ type: 'addGear', item }); setGearQuery(''); }}>
-                                        {item.itemName} <small>{item.itemSize} · CR {item.CostRating} · CC {ccOf(Number(item.CostRating) || 0)}</small>
+                                        {item.itemName} <small>{item.itemSize} · CR {item.CostRating} · CC {ccOf(Number(item.CostRating) || 0)}{item.campaign ? ` · ${item.campaign}` : ''}</small>
                                     </button>
                                 </li>
                             ))}
@@ -341,7 +341,7 @@ export default function CharacterEditor({ character, dispatch, summary, catalog,
                 {character.gear.map((item) => (
                     <div className="cc_row" key={item.id}>
                         <span className="cc_grow">{item.name}</span>
-                        <span className="cc_note">CR {item.cr} · CC {item.cc}</span>
+                        <span className="cc_note">CR {item.cr} · CC {item.cc}{item.campaign ? ` · from ${item.campaign}` : ''}</span>
                         <Remove label="Remove this item" onClick={() => dispatch({ type: 'removeGear', id: item.id })} />
                     </div>
                 ))}

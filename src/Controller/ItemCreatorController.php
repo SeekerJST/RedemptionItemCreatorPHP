@@ -104,7 +104,11 @@ final class ItemCreatorController
         if ($item === null || !$this->maySee($item->isPublic, $item->ownerUserId, $id)) {
             throw HttpException::notFound("No item with ID '$id'.");
         }
-        return Response::json($item->toArray());
+        // canEdit: whether the viewer may save or delete it. False for a public item and for a
+        // campaign's frozen gear copy (no owner); the client shows those read-only, with Copy.
+        $user = $this->auth->currentUser();
+        $canEdit = !$item->isPublic && $user !== null && ($user['role'] === 'admin' || $user['id'] === $item->ownerUserId);
+        return Response::json($item->toArray() + ['canEdit' => $canEdit]);
     }
 
     public function createItem(Request $request): Response
