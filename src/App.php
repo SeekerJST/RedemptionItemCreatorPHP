@@ -11,8 +11,10 @@ use SilentSpirits\ItemCreator\Auth\Session;
 use SilentSpirits\ItemCreator\Auth\UserRepository;
 use SilentSpirits\ItemCreator\Controller\AuthController;
 use SilentSpirits\ItemCreator\Controller\ItemCreatorController;
+use SilentSpirits\ItemCreator\Controller\CampaignController;
 use SilentSpirits\ItemCreator\Controller\CharacterController;
 use SilentSpirits\ItemCreator\Controller\ResourceController;
+use SilentSpirits\ItemCreator\Repository\CampaignRepository;
 use SilentSpirits\ItemCreator\Repository\CharacterRepository;
 use SilentSpirits\ItemCreator\Repository\ErrataRepository;
 use SilentSpirits\ItemCreator\Export\ItemPdfExporter;
@@ -88,8 +90,20 @@ final class App
             $sub = strtolower($rest[0] ?? '');
             $route = CharacterController::ROUTES[$sub] ?? null;
             $rest = array_slice($rest, 1);
-            $target = fn (): object => new CharacterController(fn (): CharacterRepository => new CharacterRepository($this->db()), $this->auth());
+            $target = fn (): object => new CharacterController($this->characters(), $this->auth(), $this->campaigns());
             $label = "characters/$sub";
+        } elseif ($action === 'campaigns') {
+            $sub = strtolower($rest[0] ?? '');
+            $route = CampaignController::ROUTES[$sub] ?? null;
+            $rest = array_slice($rest, 1);
+            $target = fn (): object => new CampaignController(
+                $this->campaigns(),
+                fn (): ItemRepository => new ItemRepository($this->db(), new LookupRepository($this->db())),
+                $this->characters(),
+                $this->auth(),
+                (bool) ($this->config['allow_writes'] ?? false)
+            );
+            $label = "campaigns/$sub";
         } elseif ($action === 'resources') {
             $sub = strtolower($rest[0] ?? '');
             $route = ResourceController::ROUTES[$sub] ?? null;
@@ -148,6 +162,18 @@ final class App
         );
     }
 
+    /** @return \Closure(): CampaignRepository */
+    private function campaigns(): \Closure
+    {
+        return fn (): CampaignRepository => new CampaignRepository($this->db());
+    }
+
+    /** @return \Closure(): CharacterRepository */
+    private function characters(): \Closure
+    {
+        return fn (): CharacterRepository => new CharacterRepository($this->db());
+    }
+
     private function controller(): ItemCreatorController
     {
         $lookups = fn (): LookupRepository => new LookupRepository($this->db());
@@ -160,7 +186,8 @@ final class App
             // maintenance). With it on, saving still takes a signed-in, verified account.
             (bool) ($this->config['allow_writes'] ?? false),
             static fn (): ItemPdfExporter => new ItemPdfExporter($root),
-            $this->auth()
+            $this->auth(),
+            $this->campaigns()
         );
     }
 

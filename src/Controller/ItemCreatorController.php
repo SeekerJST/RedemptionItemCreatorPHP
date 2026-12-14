@@ -9,6 +9,7 @@ use SilentSpirits\ItemCreator\Export\ItemPdfExporter;
 use SilentSpirits\ItemCreator\Http\HttpException;
 use SilentSpirits\ItemCreator\Http\Request;
 use SilentSpirits\ItemCreator\Http\Response;
+use SilentSpirits\ItemCreator\Repository\CampaignRepository;
 use SilentSpirits\ItemCreator\Repository\ItemRepository;
 use SilentSpirits\ItemCreator\Repository\LookupRepository;
 
@@ -46,13 +47,15 @@ final class ItemCreatorController
      * @param \Closure(): ItemRepository $items
      * @param \Closure(): ItemPdfExporter $pdf
      * @param AuthController $auth who's signed in (items belong to accounts)
+     * @param ?\Closure(): CampaignRepository $campaigns who may open a campaign's frozen gear copies
      */
     public function __construct(
         private \Closure $lookups,
         private \Closure $items,
         private bool $allowWrites,
         private \Closure $pdf,
-        private AuthController $auth
+        private AuthController $auth,
+        private ?\Closure $campaigns = null
     ) {
     }
 
@@ -98,7 +101,7 @@ final class ItemCreatorController
         $id = $this->requireId($request, $rest);
         $item = ($this->items)()->find($id);
         // Someone else's private item is reported as missing, not forbidden: it doesn't leak that it exists.
-        if ($item === null || !$this->maySee($item->isPublic, $item->ownerUserId)) {
+        if ($item === null || !$this->maySee($item->isPublic, $item->ownerUserId, $id)) {
             throw HttpException::notFound("No item with ID '$id'.");
         }
         return Response::json($item->toArray());
@@ -182,14 +185,23 @@ final class ItemCreatorController
      * production config should set allow_writes => false so the public can't
      * create, overwrite, or delete items.
      */
-    /** Public items are for everyone; a private one only for its owner (and admins). */
-    private function maySee(bool $isPublic, ?int $ownerUserId): bool
+    /**
+     * Public items are for everyone; a private one for its owner (and admins). A campaign's frozen
+     * gear copy (no owner) for the campaign's members, as CampaignRepository::maySeeGearItem says.
+     */
+    private function maySee(bool $isPublic, ?int $ownerUserId, string $itemId): bool
     {
         if ($isPublic) {
             return true;
         }
         $user = $this->auth->currentUser();
-        return $user !== null && ($user['role'] === 'admin' || $user['id'] === $ownerUserId);
+        if ($user === null) {
+            return false;
+        }
+        if ($user['role'] === 'admin' || $user['id'] === $ownerUserId) {
+            return true;
+        }
+        return $ownerUserId === null && $this->campaigns !== null && ($this->campaigns)()->maySeeGearItem($itemId, $user['id']);
     }
 
     /**

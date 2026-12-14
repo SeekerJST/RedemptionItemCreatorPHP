@@ -6,12 +6,15 @@ namespace SilentSpirits\ItemCreator\Controller;
 use SilentSpirits\ItemCreator\Http\HttpException;
 use SilentSpirits\ItemCreator\Http\Request;
 use SilentSpirits\ItemCreator\Http\Response;
+use SilentSpirits\ItemCreator\Repository\CampaignRepository;
 use SilentSpirits\ItemCreator\Repository\CharacterRepository;
 
 /**
  * The Character Creator's saved characters, under .../itemcreator/characters/{action}. Every
- * character belongs to the account that saved it; nobody else sees it (admins excepted), and
- * someone else's character is reported as missing. Saving takes a confirmed account.
+ * character belongs to the account that saved it, and only its owner (or an admin) changes it.
+ * The other members of its campaign may view it read-only; to anyone else it's reported as
+ * missing. Saving takes a confirmed account. The campaign a character is in is set through
+ * campaigns/setcharacter, not by saving.
  *
  * The character itself is the client's JSON (client/src/character/rules.js), stored whole; the
  * server checks only its size and shape. The rules are the client's.
@@ -29,8 +32,11 @@ final class CharacterController
     private const MAX_BYTES = 200000;
     private const MAX_NAME = 120;
 
-    /** @param \Closure(): CharacterRepository $characters */
-    public function __construct(private \Closure $characters, private AuthController $auth)
+    /**
+     * @param \Closure(): CharacterRepository $characters
+     * @param ?\Closure(): CampaignRepository $campaigns who else may view a character (its campaign's members)
+     */
+    public function __construct(private \Closure $characters, private AuthController $auth, private ?\Closure $campaigns = null)
     {
     }
 
@@ -41,10 +47,28 @@ final class CharacterController
         return Response::json($user === null ? [] : ($this->characters)()->listFor($user['id']));
     }
 
+    /**
+     * The owner's character, or (read-only) a character in a campaign the user is also in.
+     * readOnly says which; ownerName and campaign say whose and where.
+     */
     public function get(Request $request, string $id = ''): Response
     {
-        $character = $this->owned($id, $this->auth->requireUser());
-        return Response::json(['characterID' => $character['characterID'], 'name' => $character['name'], 'character' => $character['data']]);
+        $user = $this->auth->requireUser();
+        $character = $id !== '' ? ($this->characters)()->find($id) : null;
+        $isOwner = $character !== null && ($character['ownerUserId'] === $user['id'] || $user['role'] === 'admin');
+        $inSameCampaign = $character !== null && $character['campaignID'] !== null && $this->campaigns !== null
+            && ($this->campaigns)()->isMember($character['campaignID'], $user['id']);
+        if (!$isOwner && !$inSameCampaign) {
+            throw HttpException::notFound("No character with ID '$id'.");
+        }
+        return Response::json([
+            'characterID' => $character['characterID'],
+            'name' => $character['name'],
+            'character' => $character['data'],
+            'readOnly' => !$isOwner,
+            'ownerName' => $character['ownerName'],
+            'campaign' => $character['campaignID'] !== null ? ['campaignID' => $character['campaignID'], 'name' => $character['campaignName']] : null,
+        ]);
     }
 
     /** Body: { characterID?: string, character: {...} }. No ID: a new character. */
@@ -88,7 +112,7 @@ final class CharacterController
      * The character if this user may use it; otherwise a 404 (someone else's isn't revealed).
      *
      * @param array{id: int, role: string} $user
-     * @return array{characterID: string, ownerUserId: int, name: string, data: array<mixed>}
+     * @return array{characterID: string, ownerUserId: int, ownerName: string, campaignID: ?string, campaignName: ?string, name: string, data: array<mixed>}
      */
     private function owned(string $id, array $user): array
     {

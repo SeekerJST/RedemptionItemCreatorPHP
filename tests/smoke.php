@@ -138,6 +138,9 @@ $pdo = new PDO(
 );
 $mailDir = $config['mail']['log_dir'] ?? (sys_get_temp_dir() . '/itemcreator-mail');
 $cleanUp = static function () use ($pdo): void {
+    // Campaign gear copies have no owner: find them through the smoke GM's campaigns.
+    $pdo->exec("DELETE i FROM item i JOIN campaign_gear g ON g.ItemID = i.ItemID JOIN campaigns c ON c.CampaignID = g.CampaignID
+                  JOIN users u ON u.UserID = c.GMUserID WHERE u.Email LIKE 'smoke-%@example.invalid'");
     $pdo->exec("DELETE i FROM item i JOIN users u ON u.UserID = i.OwnerUserID WHERE u.Email LIKE 'smoke-%@example.invalid'");
     $pdo->exec("DELETE FROM login_attempts WHERE Email LIKE 'smoke-%@example.invalid'");
     $pdo->exec("DELETE FROM users WHERE Email LIKE 'smoke-%@example.invalid'");
@@ -348,6 +351,166 @@ as_('a');
 [$status] = call('DELETE', "$base/characters/delete/$characterId");
 [$statusGone] = call('GET', "$base/characters/get/$characterId");
 check('characters/delete removes it (204, then 404)', $status === 204 && $statusGone === 404, "HTTP $status / $statusGone");
+
+echo "Campaigns\n";
+$json = static fn (string $body): array => (array) json_decode($body, true);
+as_('anon');
+[$status, $body] = call('GET', "$base/campaigns/list");
+check('campaigns/list: nobody signed in gets nothing', $status === 200 && $json($body) === ['campaigns' => [], 'invites' => []], "HTTP $status $body");
+as_('c');
+[$status] = call('POST', "$base/campaigns/save", json_encode(['name' => 'Smoke Campaign']));
+check('starting a campaign takes a confirmed email (403)', $status === 403, "HTTP $status");
+as_('a');
+[$status, $body] = call('POST', "$base/campaigns/save", json_encode(['name' => '  Smoke   Campaign ', 'description' => 'Testing']));
+$campaignId = $json($body)['campaignID'] ?? '';
+check('campaigns/save starts a campaign (201), its name tidied', $status === 201 && strlen($campaignId) === 36 && ($json($body)['name'] ?? '') === 'Smoke Campaign', "HTTP $status $body");
+[, $body] = call('GET', "$base/campaigns/list");
+$mine = array_values(array_filter($json($body)['campaigns'] ?? [], static fn ($c) => $c['campaignID'] === $campaignId));
+check('it lists for its creator, who is its GM', count($mine) === 1 && $mine[0]['isGM'] === true && $mine[0]['memberCount'] === 1, $body);
+as_('b');
+[$status] = call('GET', "$base/campaigns/get/$campaignId");
+check("someone not in it gets a 404", $status === 404, "HTTP $status");
+[$status] = call('POST', "$base/campaigns/invite", json_encode(['campaignID' => $campaignId, 'email' => 'smoke-c@example.invalid']));
+check('... and can\'t invite to it (404)', $status === 404, "HTTP $status");
+
+as_('a');
+[$status] = call('POST', "$base/campaigns/invite", json_encode(['campaignID' => $campaignId, 'email' => 'not an email']));
+check('invite: a bad email is a 400', $status === 400, "HTTP $status");
+[$status, $body] = call('POST', "$base/campaigns/invite", json_encode(['campaignID' => $campaignId, 'email' => 'Smoke-B@example.invalid']));
+check('the GM invites a player by email (201)', $status === 201, "HTTP $status $body");
+as_('b');
+[, $body] = call('GET', "$base/campaigns/list");
+$invites = array_values(array_filter($json($body)['invites'] ?? [], static fn ($i) => $i['campaignID'] === $campaignId));
+check('the invitation shows on the invitee\'s account, with the campaign and GM', count($invites) === 1 && $invites[0]['campaignName'] === 'Smoke Campaign' && $invites[0]['gmName'] === 'Smoke A' && !isset($invites[0]['email']), $body);
+as_('c');
+[$status] = call('POST', "$base/campaigns/respond", json_encode(['inviteID' => $invites[0]['inviteID'] ?? '', 'accept' => true]));
+check('someone else can\'t answer it by ID', $status === 403 || $status === 404, "HTTP $status");
+as_('b');
+[$status, $body] = call('POST', "$base/campaigns/respond", json_encode(['inviteID' => $invites[0]['inviteID'] ?? '', 'accept' => true]));
+[$status2, $body2] = call('GET', "$base/campaigns/get/$campaignId");
+$campaign = $json($body2);
+check('accepting joins the campaign; a player sees it but not its invitations',
+    $status === 200 && $status2 === 200 && count($campaign['members'] ?? []) === 2 && ($campaign['isGM'] ?? null) === false && ($campaign['invites'] ?? null) === [], "HTTP $status $body / $status2 $body2");
+[$status] = call('POST', "$base/campaigns/respond", json_encode(['inviteID' => $invites[0]['inviteID'] ?? '', 'accept' => true]));
+check('an answered invitation can\'t be used again (404)', $status === 404, "HTTP $status");
+[$status] = call('POST', "$base/campaigns/invite", json_encode(['campaignID' => $campaignId, 'email' => 'smoke-c@example.invalid']));
+check('a player can\'t invite (403)', $status === 403, "HTTP $status");
+as_('a');
+[$status, $body] = call('POST', "$base/campaigns/invite", json_encode(['campaignID' => $campaignId, 'email' => 'smoke-b@example.invalid']));
+check('inviting someone already in it is a 400', $status === 400 && strpos($body, 'Smoke B') !== false, "HTTP $status $body");
+[$status, $body] = call('POST', "$base/campaigns/invite", json_encode(['campaignID' => $campaignId, 'email' => 'smoke-e@example.invalid']));
+$inviteE = $json($body)['inviteID'] ?? '';
+$mail = lastMail('smoke-e@example.invalid', 'invite=');
+if ($mail !== '' && preg_match('/invite=([0-9a-f]{64})/', $mail, $m)) {
+    as_('anon');
+    [$status, $body] = call('GET', "$base/campaigns/invitation/{$m[1]}");
+    check('an emailed invitation link says what it\'s for, before signing in', $status === 200 && ($json($body)['campaignName'] ?? '') === 'Smoke Campaign', "HTTP $status $body");
+    as_('a');
+} else {
+    echo "  skip the emailed invitation link (the server's mail transport isn't 'log')\n";
+}
+[, $body] = call('GET', "$base/campaigns/get/$campaignId");
+check('the GM sees invitations still waiting', in_array('smoke-e@example.invalid', array_column($json($body)['invites'] ?? [], 'email'), true), $body);
+[$status] = call('DELETE', "$base/campaigns/revokeinvite/$inviteE");
+[, $body] = call('GET', "$base/campaigns/get/$campaignId");
+check('the GM revokes one (204), and it\'s gone', $status === 204 && !in_array('smoke-e@example.invalid', array_column($json($body)['invites'] ?? [], 'email'), true), "HTTP $status $body");
+
+// Gear: B builds a gun and submits it; A (the GM) reviews it.
+as_('b');
+$gun = $item;
+$gun['itemName'] = 'Smoke Campaign Gun';
+[, $body] = call('POST', "$base/createitem", json_encode($gun));
+$gunId = $json($body)['itemID'] ?? '';
+[, $catalog] = call('GET', "$base/getallitems");
+$publicId = '';
+foreach ($json($catalog) as $row) {
+    if ($row['IsPublic']) {
+        $publicId = $row['itemID'];
+        break;
+    }
+}
+[$status] = call('POST', "$base/campaigns/submitgear", json_encode(['campaignID' => $campaignId, 'itemID' => $publicId]));
+check('catalog gear can\'t be submitted (400)', $publicId === '' || $status === 400, "HTTP $status");
+[$status, $body] = call('POST', "$base/campaigns/submitgear", json_encode(['campaignID' => $campaignId, 'itemID' => $gunId]));
+$gearId = $json($body)['gearID'] ?? '';
+check('a player submits gear they built: it waits for the GM (201, pending)', $status === 201 && ($json($body)['status'] ?? '') === 'pending', "HTTP $status $body");
+[, $body] = call('GET', "$base/campaigns/get/$campaignId");
+$row = array_values(array_filter($json($body)['gear'] ?? [], static fn ($g) => $g['gearID'] === $gearId))[0] ?? [];
+$copyId = $row['itemID'] ?? '';
+check('the submitter sees it pending; the list holds a copy, not their item', ($row['status'] ?? '') === 'pending' && $copyId !== '' && $copyId !== $gunId, $body);
+[$status] = call('GET', "$base/getitem/$copyId");
+$frozen = $gun;
+$frozen['itemID'] = $copyId;
+$frozen['itemName'] = 'Sneaky Edit';
+[$statusPut] = call('PUT', "$base/updateitem/$copyId", json_encode($frozen));
+check('the submitter can open the copy but not edit it (200, 404)', $status === 200 && $statusPut === 404, "HTTP $status / $statusPut");
+[$status] = call('POST', "$base/campaigns/reviewgear", json_encode(['gearID' => $gearId, 'approve' => true]));
+check('a player can\'t approve gear (403)', $status === 403, "HTTP $status");
+as_('a');
+[, $body] = call('GET', "$base/campaigns/get/$campaignId");
+check('the GM sees it waiting', in_array($gearId, array_column(array_filter($json($body)['gear'] ?? [], static fn ($g) => $g['status'] === 'pending'), 'gearID'), true), $body);
+[$status] = call('POST', "$base/campaigns/reviewgear", json_encode(['gearID' => $gearId, 'approve' => true, 'note' => 'Looks fair.']));
+check('the GM approves it (204)', $status === 204, "HTTP $status");
+[$status] = call('POST', "$base/campaigns/reviewgear", json_encode(['gearID' => $gearId, 'approve' => false]));
+check('it can\'t be reviewed twice (400)', $status === 400, "HTTP $status");
+
+as_('b');
+$gun['itemID'] = $gunId;
+$gun['itemName'] = 'Smoke Campaign Gun Mk II';
+call('PUT', "$base/updateitem/$gunId", json_encode($gun));
+[, $body] = call('GET', "$base/campaigns/get/$campaignId");
+$names = array_column(array_filter($json($body)['gear'] ?? [], static fn ($g) => $g['status'] === 'approved'), 'itemName');
+check('editing your own item doesn\'t change the approved copy', $names === ['Smoke Campaign Gun'], json_encode($names));
+[, $body] = call('POST', "$base/campaigns/submitgear", json_encode(['campaignID' => $campaignId, 'itemID' => $gunId]));
+$gearId2 = $json($body)['gearID'] ?? '';
+as_('a');
+call('POST', "$base/campaigns/reviewgear", json_encode(['gearID' => $gearId2, 'approve' => true]));
+[, $body] = call('GET', "$base/campaigns/get/$campaignId");
+$approved = array_values(array_filter($json($body)['gear'] ?? [], static fn ($g) => $g['status'] === 'approved'));
+check('approving a resubmission replaces the old version on the list', array_column($approved, 'itemName') === ['Smoke Campaign Gun Mk II'], $body);
+$aGun = $item;
+$aGun['itemName'] = 'Smoke GM Gun';
+[, $body] = call('POST', "$base/createitem", json_encode($aGun));
+[$status, $body] = call('POST', "$base/campaigns/submitgear", json_encode(['campaignID' => $campaignId, 'itemID' => $json($body)['itemID'] ?? '']));
+check('the GM\'s own gear goes straight onto the list', $status === 201 && ($json($body)['status'] ?? '') === 'approved', "HTTP $status $body");
+
+// Characters: B brings one in; A can view it, not change it.
+as_('b');
+[, $body] = call('POST', "$base/characters/save", json_encode(['character' => ['name' => 'Smoke Victor']]));
+$victorId = $json($body)['characterID'] ?? '';
+[$status] = call('POST', "$base/campaigns/setcharacter", json_encode(['characterID' => $victorId, 'campaignID' => $campaignId]));
+[, $body] = call('GET', "$base/characters/list");
+$listed = array_values(array_filter($json($body), static fn ($c) => $c['characterID'] === $victorId))[0] ?? [];
+check('a player brings their character into the campaign', $status === 200 && ($listed['campaignName'] ?? '') === 'Smoke Campaign', "HTTP $status $body");
+as_('a');
+[$status, $body] = call('GET', "$base/characters/get/$victorId");
+[$statusPut] = call('PUT', "$base/characters/save/$victorId", json_encode(['characterID' => $victorId, 'character' => ['name' => 'GM Edit']]));
+[, $campaignBody] = call('GET', "$base/campaigns/get/$campaignId");
+check('the rest of the campaign can view it read-only (200, readOnly; a save is a 404)',
+    $status === 200 && ($json($body)['readOnly'] ?? null) === true && ($json($body)['ownerName'] ?? '') === 'Smoke B' && $statusPut === 404
+    && in_array($victorId, array_column($json($campaignBody)['characters'] ?? [], 'characterID'), true), "HTTP $status / $statusPut $body");
+[$status] = call('POST', "$base/campaigns/setcharacter", json_encode(['characterID' => $victorId, 'campaignID' => null]));
+as_('b');
+[, $body] = call('GET', "$base/characters/list");
+$listed = array_values(array_filter($json($body), static fn ($c) => $c['characterID'] === $victorId))[0] ?? [];
+check('the GM can take a character out of the campaign', $status === 200 && array_key_exists('campaignID', $listed) && $listed['campaignID'] === null, "HTTP $status $body");
+call('POST', "$base/campaigns/setcharacter", json_encode(['characterID' => $victorId, 'campaignID' => $campaignId]));
+
+as_('a');
+$bId = (int) $pdo->query("SELECT UserID FROM users WHERE Email = 'smoke-b@example.invalid'")->fetchColumn();
+[$status] = call('DELETE', "$base/campaigns/removemember/$campaignId/$bId");
+as_('b');
+[$statusGet] = call('GET', "$base/campaigns/get/$campaignId");
+[$statusCopy] = call('GET', "$base/getitem/" . ($approved[0]['itemID'] ?? ''));
+[, $body] = call('GET', "$base/characters/list");
+$listed = array_values(array_filter($json($body), static fn ($c) => $c['characterID'] === $victorId))[0] ?? [];
+check('the GM removes a player: they lose the campaign and its gear copies, and their character leaves it',
+    $status === 204 && $statusGet === 404 && $statusCopy === 404 && array_key_exists('campaignID', $listed) && $listed['campaignID'] === null, "HTTP $status / $statusGet / $statusCopy");
+as_('a');
+[$status] = call('DELETE', "$base/campaigns/delete/$campaignId");
+[$statusGone] = call('GET', "$base/campaigns/get/$campaignId");
+$copiesLeft = (int) $pdo->query('SELECT COUNT(*) FROM item WHERE OwnerUserID IS NULL AND IsPublic = 0 AND ItemID IN (' . $pdo->quote((string) ($approved[0]['itemID'] ?? '')) . ', ' . $pdo->quote($copyId) . ')')->fetchColumn();
+check('the GM deletes the campaign (204, then 404), and its gear copies go with it', $status === 204 && $statusGone === 404 && $copiesLeft === 0, "HTTP $status / $statusGone, copies left $copiesLeft");
 
 echo "Accounts\n";
 as_('d');

@@ -141,6 +141,26 @@ final class ItemRepository
     }
 
     /**
+     * Saves a frozen copy of an item for a campaign's gear list: private, with no owner, so no
+     * account can edit or delete it through the item API (campaign_gear decides who sees it).
+     *
+     * @return string the copy's new ItemID
+     */
+    public function createFrozenCopy(Item $item): string
+    {
+        $sizeId = $this->sizeId($item->itemSize);
+        $itemId = self::uuid4();
+
+        $this->transaction(function () use ($item, $itemId, $sizeId): void {
+            $this->db->prepare('INSERT INTO item (ItemID, ItemName, Category, Source, GroupSize, Description, ItemSize, CostRating, IsPublic, OwnerUserID) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, NULL)')
+                ->execute([$itemId, $item->itemName, self::nullIfEmpty($item->category), $item->source, $item->groupSize, $item->description, $sizeId, $item->costRating]);
+            $this->insertChildren($itemId, $item);
+        });
+
+        return $itemId;
+    }
+
+    /**
      * @param array{id: int, admin: bool} $writer who's changing it
      * @return bool false when no item has that ID (or it's someone else's private item)
      * @throws HttpException 403 for a public item

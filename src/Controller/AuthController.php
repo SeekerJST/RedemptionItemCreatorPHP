@@ -329,15 +329,15 @@ final class AuthController
             . $this->link('verify=' . $token) . "\n\nIf you didn't create an account, you can ignore this email.");
     }
 
-    private function mail(string $to, string $subject, string $text): void
+    public function mail(string $to, string $subject, string $text): void
     {
         $html = '<p>' . nl2br(htmlspecialchars($text, ENT_QUOTES, 'UTF-8'), false) . '</p>';
         $html = preg_replace('~(https?://[^\s<]+)~', '<a href="$1">$1</a>', $html) ?? $html;
         ($this->mailer)()->send($to, $subject, $text, $html);
     }
 
-    /** A link into the client: app_url plus "?verify=..." / "?reset=...". */
-    private function link(string $query): string
+    /** A link into the client: app_url plus "?verify=..." / "?reset=..." / "?invite=...". */
+    public function link(string $query): string
     {
         $base = rtrim($this->appUrl, '/') . '/';
         return $query === '' ? $base : $base . '?' . $query;

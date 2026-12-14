@@ -14,22 +14,37 @@ final class CharacterRepository
     {
     }
 
-    /** @return list<array{characterID: string, name: string, updatedAt: string}> the owner's characters, by name */
+    /**
+     * @return list<array{characterID: string, name: string, updatedAt: string, campaignID: ?string, campaignName: ?string}>
+     *         the owner's characters, by name, with the campaign each is in
+     */
     public function listFor(int $ownerUserId): array
     {
-        $stmt = $this->db->prepare('SELECT CharacterID, Name, UpdatedAt FROM characters WHERE OwnerUserID = ? ORDER BY Name, CreatedAt');
+        $stmt = $this->db->prepare(
+            'SELECT ch.CharacterID, ch.Name, ch.UpdatedAt, ch.CampaignID, c.Name AS CampaignName
+               FROM characters ch LEFT JOIN campaigns c ON c.CampaignID = ch.CampaignID
+              WHERE ch.OwnerUserID = ? ORDER BY ch.Name, ch.CreatedAt'
+        );
         $stmt->execute([$ownerUserId]);
         return array_map(static fn (array $r): array => [
             'characterID' => (string) $r['CharacterID'],
             'name' => (string) $r['Name'],
             'updatedAt' => (string) $r['UpdatedAt'],
+            'campaignID' => $r['CampaignID'] !== null ? (string) $r['CampaignID'] : null,
+            'campaignName' => $r['CampaignName'] !== null ? (string) $r['CampaignName'] : null,
         ], $stmt->fetchAll());
     }
 
-    /** @return ?array{characterID: string, ownerUserId: int, name: string, data: array<mixed>} */
+    /** @return ?array{characterID: string, ownerUserId: int, ownerName: string, campaignID: ?string, campaignName: ?string, name: string, data: array<mixed>} */
     public function find(string $characterId): ?array
     {
-        $stmt = $this->db->prepare('SELECT CharacterID, OwnerUserID, Name, Data FROM characters WHERE CharacterID = ?');
+        $stmt = $this->db->prepare(
+            'SELECT ch.CharacterID, ch.OwnerUserID, u.DisplayName AS OwnerName, ch.CampaignID, c.Name AS CampaignName, ch.Name, ch.Data
+               FROM characters ch
+               JOIN users u ON u.UserID = ch.OwnerUserID
+               LEFT JOIN campaigns c ON c.CampaignID = ch.CampaignID
+              WHERE ch.CharacterID = ?'
+        );
         $stmt->execute([$characterId]);
         $row = $stmt->fetch();
         if ($row === false) {
@@ -38,6 +53,9 @@ final class CharacterRepository
         return [
             'characterID' => (string) $row['CharacterID'],
             'ownerUserId' => (int) $row['OwnerUserID'],
+            'ownerName' => (string) $row['OwnerName'],
+            'campaignID' => $row['CampaignID'] !== null ? (string) $row['CampaignID'] : null,
+            'campaignName' => $row['CampaignName'] !== null ? (string) $row['CampaignName'] : null,
             'name' => (string) $row['Name'],
             'data' => (array) json_decode((string) $row['Data'], true),
         ];

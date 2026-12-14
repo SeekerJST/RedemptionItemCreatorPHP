@@ -48,15 +48,87 @@ CREATE TABLE `attributespecialization` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `campaign_gear` (
+  `GearID` char(36) NOT NULL,
+  `CampaignID` char(36) NOT NULL,
+  `ItemID` varchar(50) NOT NULL,
+  `SourceItemID` varchar(50) DEFAULT NULL,
+  `SubmittedByUserID` int DEFAULT NULL,
+  `Status` varchar(12) NOT NULL DEFAULT 'pending',
+  `ReviewNote` varchar(500) DEFAULT NULL,
+  `SubmittedAt` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `ReviewedAt` datetime DEFAULT NULL,
+  PRIMARY KEY (`GearID`),
+  UNIQUE KEY `uq_campaign_gear_item` (`ItemID`),
+  KEY `ix_campaign_gear_campaign` (`CampaignID`,`Status`),
+  KEY `ix_campaign_gear_source` (`CampaignID`,`SourceItemID`),
+  KEY `fk_campaign_gear_submitter` (`SubmittedByUserID`),
+  CONSTRAINT `fk_campaign_gear_campaign` FOREIGN KEY (`CampaignID`) REFERENCES `campaigns` (`CampaignID`) ON DELETE CASCADE,
+  CONSTRAINT `fk_campaign_gear_item` FOREIGN KEY (`ItemID`) REFERENCES `item` (`ItemID`) ON DELETE CASCADE,
+  CONSTRAINT `fk_campaign_gear_submitter` FOREIGN KEY (`SubmittedByUserID`) REFERENCES `users` (`UserID`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `campaign_invites` (
+  `InviteID` char(36) NOT NULL,
+  `CampaignID` char(36) NOT NULL,
+  `Email` varchar(254) NOT NULL,
+  `TokenHash` char(64) NOT NULL,
+  `InvitedByUserID` int NOT NULL,
+  `Status` varchar(10) NOT NULL DEFAULT 'pending',
+  `CreatedAt` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `ExpiresAt` datetime NOT NULL,
+  `RespondedAt` datetime DEFAULT NULL,
+  PRIMARY KEY (`InviteID`),
+  UNIQUE KEY `uq_campaign_invites_token` (`TokenHash`),
+  KEY `ix_campaign_invites_email` (`Email`,`Status`),
+  KEY `ix_campaign_invites_campaign` (`CampaignID`,`Status`),
+  KEY `ix_campaign_invites_inviter` (`InvitedByUserID`,`CreatedAt`),
+  CONSTRAINT `fk_campaign_invites_campaign` FOREIGN KEY (`CampaignID`) REFERENCES `campaigns` (`CampaignID`) ON DELETE CASCADE,
+  CONSTRAINT `fk_campaign_invites_inviter` FOREIGN KEY (`InvitedByUserID`) REFERENCES `users` (`UserID`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `campaign_members` (
+  `CampaignID` char(36) NOT NULL,
+  `UserID` int NOT NULL,
+  `JoinedAt` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`CampaignID`,`UserID`),
+  KEY `ix_campaign_members_user` (`UserID`),
+  CONSTRAINT `fk_campaign_members_campaign` FOREIGN KEY (`CampaignID`) REFERENCES `campaigns` (`CampaignID`) ON DELETE CASCADE,
+  CONSTRAINT `fk_campaign_members_user` FOREIGN KEY (`UserID`) REFERENCES `users` (`UserID`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `campaigns` (
+  `CampaignID` char(36) NOT NULL,
+  `Name` varchar(120) NOT NULL,
+  `Description` text,
+  `GMUserID` int NOT NULL,
+  `CreatedAt` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `UpdatedAt` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`CampaignID`),
+  KEY `ix_campaigns_gm` (`GMUserID`),
+  CONSTRAINT `fk_campaigns_gm` FOREIGN KEY (`GMUserID`) REFERENCES `users` (`UserID`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `characters` (
   `CharacterID` char(36) NOT NULL,
   `OwnerUserID` int NOT NULL,
+  `CampaignID` char(36) DEFAULT NULL,
   `Name` varchar(120) NOT NULL,
   `Data` mediumtext NOT NULL,
   `CreatedAt` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `UpdatedAt` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`CharacterID`),
   KEY `ix_characters_owner` (`OwnerUserID`),
+  KEY `ix_characters_campaign` (`CampaignID`),
+  CONSTRAINT `fk_characters_campaign` FOREIGN KEY (`CampaignID`) REFERENCES `campaigns` (`CampaignID`) ON DELETE SET NULL,
   CONSTRAINT `fk_characters_owner` FOREIGN KEY (`OwnerUserID`) REFERENCES `users` (`UserID`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
